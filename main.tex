@@ -1,0 +1,2083 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amssymb,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Universal Quadratic Lattices of Rank at Most Seven and Polynomial Universality Criteria in Fixed Degree},
+ pdfauthor={Shiwei Chen},pdfsubject={Number theory},
+ pdfkeywords={universal quadratic lattice, criterion set, discriminant, squarefree ideal}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\OF}{\mathcal O_F}
+\newcommand{\ia}{\mathfrak a}
+\newcommand{\ib}{\mathfrak b}
+\newcommand{\ic}{\mathfrak c}
+\newcommand{\id}{\mathfrak d}
+\newcommand{\ip}{\mathfrak p}
+\newcommand{\iq}{\mathfrak q}
+\newcommand{\iv}{\mathfrak v}
+\newcommand{\ih}{\mathfrak h}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\Tcl}{T_{\rm cl}}
+\newcommand{\Td}{T_{\rm diag}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\covol}{covol}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\string:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\hexagon}[1]{\href{https://hexagonmath.org/#1}{Hexagon #1}}
+
+\begin{document}
+\title[Universal quadratic lattices in fixed degree]
+ {Universal Quadratic Lattices of Rank at Most Seven and Polynomial Universality Criteria in Fixed Degree}
+\author{Shiwei Chen}
+\address{Nanjing Tech University, Nanjing 211816, China}
+\email{zabc@njtech.edu.cn}
+\thanks{ORCID \href{https://orcid.org/0009-0001-2523-700X}{0009-0001-2523-700X}. MIT License.}
+\date{December 19, 2026}
+\subjclass[2020]{Primary 11E20. Secondary 11E12, 11R80, 11H06}
+\keywords{Universal quadratic lattice, totally real field, criterion set, codifferent}
+\begin{abstract}
+In each fixed degree at least two, only finitely many totally real fields
+admit a universal integer-valued quadratic lattice of rank at most seven.
+Testing values of norm $O(\sqrt D)$ already forces eight independent vectors,
+where $D$ is the field discriminant. We prove this by closing a family
+of tests under polarization and studying the faces of the resulting
+convex polytopes. For sufficiently large $D$, testing through norm
+$D^{21/5+\eps}$ decides universality. The exponent drops to $4+\eps$
+in odd degree or in the absence of proper intermediate fields.
+In every degree there are fields with $\gg\sqrt D/\log D$ indispensable
+classes of norm at least $(1-o(1))D/e^e$, where $e$ is the degree.
+\end{abstract}
+\maketitle
+
+\section{Three bounds for universality}\label{sec:intro}
+Let $K$ be totally real of degree $e\ge2$, $O=\OK$,
+$D=\abs{\operatorname{disc}K}$, and let $N$ denote absolute norm.
+Write $O^+$ for the strictly totally positive integers of $K$.
+A lattice $L$ is a finitely generated $O$-module spanning a quadratic
+space over $K$ with $Q$ positive definite at every real place and
+$Q(L)\subset O$. We allow projective modules throughout. We use the
+full polarization $B(x,y)=Q(x+y)-Q(x)-Q(y)$. It is integral even when
+$B/2$ is not. Universality means representing all of $O^+$.
+
+\begin{mainthm}\label{thm:A}
+For fixed $e\ge2$ and $t\in\Z_{>0}$ there are computable positive
+constants $D_{e,t},c_{e,t}$ with the following property. If $D>D_{e,t}$
+and $L$ represents every $tb$ with $b\in O^+$ and
+$N(tb)\le c_{e,t}\sqrt D$, then $\rank L\ge8$. The bound is at least
+nine if the stopping field in Section~\ref{sec:tree} has degree at
+least two. In particular, up to isomorphism, only finitely many fields
+of degree $e$ admit a universal lattice of rank at most seven.
+\end{mainthm}
+
+\begin{corollary}\label{cor:five}
+Under the hypotheses of Theorem~\ref{thm:A} for $t=1$, five independent
+representing vectors can be chosen with
+$N\det(B(v_i,v_j))_{i,j\le5}\le c_eD$ for a computable $c_e$.
+\end{corollary}
+
+How far in norm must one test to decide universality, with no bound on
+the rank of the lattice being tested? Let $T(K)$ be the least integer
+cutoff such that representing every $a\in O^+$ with $Na\le T(K)$
+suffices. Define $\Tcl$ and $\Td$ by restricting to classical lattices
+($B/2$ integral) and free diagonal forms, respectively. A bounded norm
+range contains only finitely many classes modulo squares of units,
+by ideal counting and Dirichlet's unit theorem. One test per class
+suffices. Existence of finite criteria follows from Chan and Oh
+\cite[Theorem~5.7]{CO} and Kala, Kr\'asensk\'y and Romeo
+\cite[Theorems~3.3 and 5.1]{KKR}.
+
+\begin{mainthm}\label{thm:B}
+For fixed $e\ge2$, $\eps>0$ and $D>D_{e,\eps}$,
+\[
+ \Td(K)\le\Tcl(K)\le T(K)\ll_{e,\eps}D^{21/5+\eps}.
+\]
+For odd $e$ or primitive $K$ the exponent may be replaced by $4+\eps$.
+In particular $17/4$ works in every fixed degree without further
+hypotheses. The constants and the discriminant cutoff are computable.
+\end{mainthm}
+
+Primitive means without proper intermediate fields. The first two
+inequalities follow by inclusion. Every criterion contains the
+minimal set $C_K$ of \cite{KKR} modulo unit squares. Thus for large
+$D$, \cite[Question~6.2]{KKR} has the strict norm bound
+$B_K=1+\lfloor D^{21/5+\eps}\rfloor$ for rational $\eps>0$, since
+the proof tests through this power itself. One may take $\eps=1/20$.
+The individual bound of Theorem~\ref{thm:individual} holds for all $D$.
+
+For lower bounds let $J=O^\vee$ be the trace dual of $O$, and let
+$\Pi$ be orthogonal projection off the constants in the real embedding
+space $\R^e$. Our separation hypothesis is
+\begin{equation}\label{eq:sep}
+ \norm{\Pi x}_2\ge cD^\eta\qquad(x\in O\setminus\Z)
+\end{equation}
+with $c,\eta>0$ fixed. A class is \emph{mandatory} in a category if
+every finite universality criterion for that category contains it.
+
+\begin{mainthm}\label{thm:C}
+Assume \eqref{eq:sep} and let $\delta\in J$ be totally positive and
+primitive in the free abelian group $J$, with $t=D\,N\delta\le t_0$.
+For sufficiently large $D$ there are $\gg\sqrt D/\log D$ distinct
+classes modulo unit squares of additively indecomposable $a\in O^+$
+with squarefree principal ideal and
+\begin{equation}\label{eq:lower}
+ Na\ge \frac{D}{t e^e}\left(1-O\big((\log D)^{-2/(e-1)}\big)\right).
+\end{equation}
+They are mandatory for all three categories and also for strictly
+nonclassical lattices. In particular \eqref{eq:lower} is a lower
+bound for $\Td(K)$, $\Tcl(K)$ and $T(K)$. Constants depend only
+on $e,c,\eta,t_0$.
+The conclusion holds with $t=1$ for the degree-$e$ subfields of
+$\Q(\zeta_q)$ for primes $q\equiv1\pmod{2e}$.
+\end{mainthm}
+
+Here $t=[J:\delta O]$ is independent of the multiplier in Theorem~\ref{thm:A}.
+
+\subsection{Context and proof outline}
+For real quadratic fields the rank-seven finiteness assertion is due
+to Kim, Kim and Park \cite{KKP} (2022). Kala, Kr\'asensk\'y, Park,
+Yatsyna and \.Zmija \cite[Theorem~1.2]{KKPYZ} (2025) give explicit
+bounds for fixed multiples, applicable to integer-valued forms by
+passing to $2Q$. Kim's octonary diagonal lattices over infinitely
+many $\Q(\sqrt{n^2-1})$ with $n^2-1$ squarefree \cite{Kim} show that
+seven is sharp uniformly in the degree. For the classification of
+Kim's particular form see \cite{Kominers}.
+
+Kala and Yatsyna \cite{KY} proved fixed-degree finiteness in rank three.
+Kala, Kominers, Oller and Yatsyna \cite[Theorems~1.2--1.3]{KKOY}
+settled the classical ternary classification, with fields
+$\Q(\sqrt2),\Q(\sqrt3),\Q(\sqrt5)$, and bounded the degree for
+arbitrary universal ternary lattices by $<2000$.
+The existence of families of large minimum rank in every degree
+\cite{Yat} and bounds for the maximum of this rank over fields of
+bounded discriminant \cite{ChenR} address a different quantifier.
+Here the rank obstruction must hold in \emph{each} sufficiently
+large field.
+
+The use of a bounded Gram matrix over a subfield has precedents in
+\cite{Kala,Dol,KY}. For the two quaternary blocks over a quadratic
+field see \cite[\S5]{Survey}. Our second block is built recursively.
+Its own pairings prescribe further tests. This makes the limiting
+pairings affine on a polytope in each fiber of embeddings, and
+opposite faces give independent directions. For quadratic extensions
+of a fixed base we can retain whole lattices of signed values
+(Theorem~\ref{thm:relative}). Appendix~\ref{sec:appendix} gives
+nine explicit values forcing rank nine over quadratic extensions of
+$\Q(\sqrt5)$ when $D_K\ge10^{82}$.
+
+Kala, Man, Visser and Yatsyna \cite[Theorems~1.1, 1.3 and 10.2]{KMVY}
+proved an explicit Tartakowsky theorem and obtained exponential
+criteria for real quadratic fields, from discriminant $1641$ in the
+classical case and $25761$ in the integer-valued case. We use their
+idea of adjoining a vector chosen for the target. A Fourier estimate
+on the trace torus keeps the dependence on the discriminant
+polynomial. Section~\ref{sec:direct} proves the exponent $5+\eps$
+directly. Section~\ref{sec:moment} improves it by averaging over
+numerators. Finally, we sieve the trace-one simplex used in
+\cite{Yat}, allowing the window to shrink about its barycenter.
+The sieve supplies the squarefree values needed for the criticality
+criterion of \cite[Theorem~4.2]{KKR}.
+
+\section{Small quadratic spaces and a bounded list}\label{sec:old}
+
+We use two obstructions at the level of spaces. The distinction
+between one real embedding and all real embeddings will matter.
+
+\begin{lemma}\label{lem:space}
+Let $E\subset\R$ be a number field. A quadratic space definite positive
+at this embedding that represents every positive rational integer
+has dimension at least three. Over a totally real field $F$ of odd
+degree, a totally positive definite space representing $\OF^+$ has
+dimension at least four.
+\end{lemma}
+\begin{proof}
+One can increase the dimension by adjoining positive squares. A binary
+space representing 1 is $\langle1,b\rangle$ with $b>0$ in the given
+embedding. By Chebotarev there is a prime of $E$ inert in
+$E(\sqrt{-b})$, of absolute residue degree one, away from $2$, the
+support of $b$ and rational ramification. Indeed the extension is
+quadratic and prime ideals of higher degree up to norm $x$ number
+$O_E(\sqrt x)$. At this prime every nonzero $x^2+by^2$ has even
+valuation, by removing the common power of a uniformizer and reducing.
+The underlying rational prime has valuation one.
+
+For a ternary $\langle a,b,c\rangle$ the quaternion algebra
+$(-ab,-ac)$ ramifies at all real places. By reciprocity it ramifies
+at a finite place if $[F:\Q]$ is odd. There its norm
+$\langle1,ab,ac,a^2bc\rangle$ is anisotropic. The first three terms
+are isometric to the original form times $a$, so the original form
+misses the local square class of $-abc$. Use weak approximation to
+choose a totally positive element of that class and multiply by a
+rational square to clear denominators.
+\end{proof}
+
+\begin{lemma}\label{lem:old}
+For a fixed totally real $F$ of degree $f$ and fixed $t\in\Z_{>0}$
+there is a computable finite list in $t\OF^+$ with the following
+property. In any representation of the list whose full pairings lie
+in $\OF$ and whose Grams are positive semidefinite at every place
+of $F$, one can select either four independent vectors or three
+independent vectors spanning an $F$-space isotropic at every finite
+place. For odd $f$ one can always select four.
+\end{lemma}
+\begin{proof}
+Enumerate $t\OF^+$ by increasing house (maximum absolute conjugate).
+For each prefix enumerate symmetric integral full Grams of the
+representatives, testing the diagonal, positivity at every embedding
+and rank below three, or below four for odd $f$. The search for
+each prefix is finite by Cauchy--Schwarz and discreteness of $\OF$
+in its embedding space. If every prefix passed, finite branching
+would give an infinite compatible Gram. A nonsingular principal
+block of maximum rank spans modulo the radical. Indeed solving for
+the pairings against that block realizes all columns in its space,
+since the Schur complement on each finite extension is zero.
+After division of the quadratic form by $t$, Lemma~\ref{lem:space}
+gives a contradiction. Thus some prefix forces the indicated rank.
+
+For each possible ternary block of this prefix, test finite isotropy.
+Only the primes dividing twice its determinant need attention, by
+nonsingularity over odd finite fields and lifting. Local Hilbert
+symbols decide the remaining tests. If anisotropic at a finite place,
+the ternary misses a local square class as in Lemma~\ref{lem:space}.
+Indeed an isotropic quaternion norm is hyperbolic and its ternary
+subspace would be isotropic. Append a target in $t\OF^+$ in the
+missed class, using approximation after division by $t$. If its
+representative were in the span, its coordinates would lie in $F$
+by inversion of the Gram. This also proves the assertion for
+representations over an extension with the stated pairing property.
+\end{proof}
+
+\begin{lemma}[Specialization]\label{lem:spec}
+Let $G_i$, $1\le i\le e$, be positive semidefinite real Gram matrices
+on the positive integers with $(G_i)_{kk}=k a_i$, $a_i\ge0$.
+Suppose the tuples $((G_i)_{kl})_{i=1}^e$ generate a discrete additive
+group. At each $i$ with $a_i>0$ the rank is at least three. It is at
+least four if the entries at $i$ span a rational vector space of
+dimension one.
+\end{lemma}
+\begin{proof}
+A discrete subgroup is a lattice in its real span. To see finite
+generation, reduce modulo a maximal real-independent subset of the
+group, leaving finitely many points in a compact parallelepiped.
+Thus the entries at $i$ divided by $a_i$ are rational linear
+combinations of finitely many real parameters. Suppose their matrix
+has rank $h\le2$. Record the diagonal equations and the vanishing of
+all minors of order $h+1$ as polynomials in the parameters. A finite
+subcollection spans these polynomials over $\Q$, since their degrees
+are bounded. Require also positive definiteness of one fixed nonsingular
+principal block of size $h$. The real closed field transfer principle
+now gives a solution in the real algebraic numbers. All the parameters
+lie in a \emph{single} number field $E\subset\R$. For each $k$, inversion
+of the specified block realizes the pairings of column $k$ over $E$.
+The bordered determinant gives squared length $k$. This contradicts
+Lemma~\ref{lem:space}. In the rational line case all normalized entries
+are rational already, so the same construction also rules out $h=3$
+over $\Q$.
+\end{proof}
+
+\section{The first integers outside a subfield}\label{sec:limit}
+
+Fix $F\subsetneq K$, with $F$ and $e$ fixed, and put
+\[
+ H=\min_{z\in O\setminus F}\abs{z}_\infty,\qquad
+ \abs{\theta}_\infty=H,\quad\theta\in O\setminus F.
+\]
+Write $I_j$ for the embeddings of $K$ above the $j$th embedding
+$\sigma_j$ of $F$, and $z_i$ for the image of $z$ at $i\in I_j$.
+Let $P$ subtract the mean separately in each fiber $I_j$, and write
+\[
+ p(z)=P((z_i/H)_i),\qquad
+ d_i(u)=u_i-\min_{l\in I_j}u_l\quad(i\in I_j).
+\]
+The kernel of $p$ on $O$ is $\OF$, by the relative trace. For any
+$z\in O$ choose a positive lift $\beta(z)\in z+\OF$ with
+\begin{equation}\label{eq:lift}
+ \beta(z)_i=H d_i(p(z))+b_j,\qquad 0<b_j\le A_F.
+\end{equation}
+Indeed round the negative fiber minima shifted up by a constant
+larger than a fundamental cell radius of $\OF$. Take $A_F$ to be
+an integer larger than twice this shift. In particular
+\begin{equation}\label{eq:gap}
+ p(z)=0\qquad\text{or}\qquad \max_i d_i(p(z))\ge 1-A_F/H.
+\end{equation}
+By Minkowski's second theorem for the cube, the successive minima
+of $O$ satisfy
+\begin{equation}\label{eq:height}
+ H^{e-f}\le\prod_{i=1}^e\lambda_i\le\sqrt D.
+\end{equation}
+All minima are at least one by norms, and at most $f$ are below $H$.
+
+\begin{proposition}\label{prop:new}
+For $H$ sufficiently large, take representatives of a fixed bounded
+list of old targets from $t\OF^+$ and select any independent block
+among them. Further tests from $tO^+$ of norm $O(\sqrt D)$ force at
+least
+\[
+ h_f=\begin{cases}4&f=1,\\3\cdot2^{f-1}&f\ge2\end{cases}
+\]
+independent representatives modulo the selected span. The number
+of tests, the norm constant and the threshold for $H$ admit computable
+bounds in terms of $F,e,t$ and the list. The tests may be chosen
+successively using previous representatives.
+\end{proposition}
+
+\subsection{Producing the directions}
+Start with the label $\theta$. A label $z$ prescribes the test
+$t\beta(z)$ and a representative $v_z$. Retain every previous label.
+In round $n$ add all sums of at most $n$ terms drawn, with repetition,
+from $\theta$ and the full pairings $B(v_z,v_{z'})$ already available,
+each multiplied by an element of $\OF$ whose coordinates in a fixed
+integral basis have absolute value at most $n$. Include also the zero
+sum. These are formal expressions, so equal values need not be
+identified. Each fixed round is finite. Inductively all houses of
+its labels divided by $H$ are bounded by computable constants, using
+\eqref{eq:lift} and
+$\abs{B(v,w)_i}\le 2\sqrt{Q(v)_i Q(w)_i}$. One coordinate per fiber
+of each test is at most $tA_F$. Hence its norm is $O(H^{e-f})$,
+as desired by \eqref{eq:height}.
+
+For any fixed round and large $H$ the old pairings are in $\OF$,
+as are the pairings of old with new, since their houses are
+$O(1)$ and $O(\sqrt H)$ respectively. The projection of each new
+vector onto the selected old span has coefficients in $F$ in that
+basis. Its quadratic value is thus constant in each fiber and bounded
+by $tA_F$ at a minimizing lift. This bounds the projection at
+\emph{every} embedding. In particular after dividing the Gram of
+$B/2$ by $tH$ the projected part tends to zero.
+
+\subsection{A system of limiting Grams}
+Suppose there are failures for arbitrarily many rounds with $H$
+arbitrarily large. Order the embeddings within each fiber and pass
+to a diagonal subsequence so that $p(\theta)$ and all entries of the
+new Grams $G=B/(2tH)$ converge on fixed finite sets. The limiting
+matrices are positive semidefinite of rank $\le h_f-1$ at each
+embedding, by the vanishing of the projected part and the minors of
+the residual Gram. Realize the symbol $x$ at embedding $i$ by a
+vector $x_i$ in a Euclidean space $V_i$ of dimension $h_f-1$.
+
+The limits of the $p(z)$ form an $\OF$-module $\Lambda$ with the
+componentwise embedding action. Indeed $P$ commutes with this action
+and every finite combination is eventually a label. It is discrete
+by \eqref{eq:gap}, and nonzero by that inequality for $\theta$.
+For every $u\in\Lambda$ there is a symbol $x$ with
+$\norm{x_i}^2=d_i(u)$. For each pair of symbols,
+\begin{equation}\label{eq:pair}
+ P\big((\langle x_i,y_i\rangle)_i\big)\in(2t)^{-1}\Lambda ,
+\end{equation}
+since the corresponding full pairing occurs as a label. Both properties
+are needed. The prescribed lengths alone give no arithmetic control on mixed
+pairings.
+
+Write $W=\Q\Lambda$, an $F$-space of dimension $d\ge1$. Discreteness
+identifies $W\otimes_\Q\R$ with its real span in $\R^e$. Under this
+identification
+\[
+ W\otimes_\Q\R=\bigoplus_{j=1}^f W_j,\qquad
+ W_j=W\otimes_{F,\sigma_j}\R\ \subset\ P(\R^{I_j}).
+\]
+Indeed the idempotents in $F\otimes_\Q\R$ project onto the fibers.
+Each $W_j$ has dimension $d$, and a nonzero element of $W$ has
+nonzero image in each $W_j$. For any $u\in\Lambda$ consider one
+symbol for each $ku$, $k\ge1$. Their Gram entries vanish at a common
+minimum of $u$ in each fiber. On tuples with these prescribed zeros,
+centering has a linear inverse on its image, obtained by subtracting
+the centered value at the chosen minimum. Thus \eqref{eq:pair}
+gives discreteness for the uncentered Gram tuples of this ray.
+Lemma~\ref{lem:spec} gives at least three dimensions wherever
+$d_i(u)>0$. In particular even just the initial ray and its multiples
+exclude residual rank two, which suffices for the five vectors of
+Corollary~\ref{cor:five}.
+
+\subsection{Facets and chambers}\label{sec:faces}
+In $W_j^*$ let $\mathcal P_j$ be the convex hull of the coordinate
+functionals $\ell_i$, $i\in I_j$. Their differences separate $W_j$
+because its elements are centered. Thus the polytope has affine
+dimension $d$. Choose one index for each vertex. By \eqref{eq:pair},
+the uncentered pairings of two symbols in this fiber have the form
+\begin{equation}\label{eq:affine}
+ \langle x_i,y_i\rangle=b_j+\ell_i(w_j),\qquad i\in I_j,
+\end{equation}
+where $w_j$ is the image of a single $w\in W$ common to all fibers.
+For real combinations of symbol tuples in a fixed fiber this identity
+still holds with linear part in $W_j$. Agreement on vertices determines
+the values at every coordinate, including repeated and nonvertex
+functionals.
+
+A chamber specifies a unique minimizing vertex in each fiber, by
+strict inequalities against the other vertices. Every choice is
+possible. Each vertex has a full-dimensional open cone of exposing
+directions and $\bigcup_{n\ge1}n^{-1}\Lambda$ is dense in
+$\bigoplus W_j$. The symbols of a chamber are those with directions
+there. At every nonminimizing vertex they span at least three dimensions,
+by applying the ray argument to one lattice point of the chamber.
+
+Fix a facet $S$ of $\mathcal P_j$ and choose $\theta_S\in W_j$
+exposing $S$ as the minimum. Consider a chamber whose $j$th minimum lies on $S$. In the space
+$\bigoplus_{i\in I_j}V_i$ the real span of its symbols contains
+a tuple $X_S$ satisfying $\norm{(X_S)_i}^2=d_i(\theta_S)$ for
+all $i\in I_j$.
+Indeed perturb $\theta_S$ towards an exposing direction for the
+chosen vertex, and take interior directions in the other fibers.
+Approximate these successive interior points within the chamber by
+$u/n$ with $u\in\Lambda$, with errors tending to zero. Divide the
+corresponding symbol vectors by $\sqrt n$. The tuples in the fixed
+fiber are bounded, so a subsequence converges in the indicated
+finite-dimensional span. This constructs $X_S$ separately for
+each chamber.
+
+In \eqref{eq:affine} the pairing of $X_S$ with any symbol tuple
+vanishes on $S$. Its linear part therefore lies on $\R\theta_S$.
+If the pairing also vanishes at any vertex off $S$, it vanishes
+everywhere in this fiber. In particular tuples for distinct facets
+are orthogonal at each coordinate, since two distinct facets together
+affinely span the polytope.
+
+\subsection{One base embedding}
+Suppose $f=1$, so $\dim V_i=3$. If a facet misses two vertices $v,w$,
+pair its tuple with symbols minimizing at $v$. All these pairings
+vanish on the facet and at $v$, hence at $w$. This is impossible
+since the tuple is nonzero there and the symbols span three dimensions.
+Consequently the polytope is a simplex. Indeed if each facet misses
+only one vertex, each vertex has an opposite facet (some facet must
+omit it, by boundedness). Applying the corresponding affine equations
+to an affine dependence kills every coefficient.
+
+For distinct vertices $v,w$, put
+\[
+ U=\{u\in W:(\ell_v-\ell_w)(u)=0\}.
+\]
+For any other vertex $i$, take a tuple for the facet opposite $i$
+from the chamber minimizing at $v$. Pair it with the symbols minimizing
+at $w$. Before the real combination forming the tuple, the linear
+parts of these pairings lie in $U$, by vanishing at both $v$ and $w$.
+After combination they lie in $U\otimes_\Q\R$. Some such pairing
+is nonzero at $i$ by full spanning there. Thus this last space
+contains the $d-1$ normals opposite the vertices other than $v,w$.
+They are independent, since affine functions on a simplex modulo
+constants are vertex values modulo constants. Hence
+$\dim_\Q(\ell_v-\ell_w)(W)=1$, using also separation of the vertices.
+For $d=1$ the dimension follows directly.
+
+Now take the multiples of a direction minimizing at $v$. Their
+pairings at $w$ equal their differences between $w$ and $v$, and so
+belong to this rational line. Lemma~\ref{lem:spec} requires four
+dimensions at $w$, a contradiction.
+
+\subsection{Several base embeddings}\label{sec:descent}
+Suppose $f\ge2$. First assume some $\theta_S$ is proportional to
+the image of a nonzero element of $W$. Choose $u\in\Lambda$ on
+this ray at $j$, clearing denominators and adjusting the sign.
+Multiply $u$ by elements of $\OF$ positive at $j$ with the $2^{f-1}$
+different signs at the other places, using weak approximation.
+Take the positive integral multiples of each of these directions.
+
+Between different lists the linear part in \eqref{eq:affine} lies
+at $j$ on the normal line because both symbols vanish on $S$.
+Consequently $w\in Fu$, as seen by extending $u$ to an $F$-basis
+of $W$ and comparing coordinates at $j$. In a fiber where the signs
+differ, the uncentered pairing vanishes both at a maximum and at a
+minimum of the image of $u$. That image is nonconstant, so the
+coefficient of $u$ in $w$ must vanish. At $j$ the pairing is now
+constant and zero on $S$. At any vertex off $S$ we obtain $2^{f-1}$
+orthogonal subspaces of dimension at least three, a contradiction.
+
+Suppose instead that no facet normal in any fiber lies on such a
+line. Fix $j,S$ and take the smallest $F$-subspace $U$ of $W$
+whose extension $U_j$ contains $\theta_S$. This exists since scalar
+extension preserves intersections of two subspaces and dimension
+is finite. We have $\dim_F U\ge2$. In each other fiber $k$, choose
+three vertices whose restrictions to $U_k$ are distinct. This is
+possible since the restrictions affinely span $U_k^*$. Fix one
+minimizing vertex on $S$ at $j$ and use all $N_0=3^{f-1}$ choices
+among these three vertices in the other fibers.
+
+The tuple $X_S$ obtained from one of these chambers pairs to zero
+throughout fiber $j$ with every symbol of any other chosen chamber.
+Indeed, at a place $k$ where their choices differ, say $v,w$, the
+linear parts of the mixed pairings before combination belong to
+\[
+ U_{vw}=\{z\in W:(\ell_v-\ell_w)(z_k)=0\}.
+\]
+This is an $F$-subspace, since multiplication by a scalar acts at $k$
+through $\sigma_k$. It does not contain $U$ by the choice of vertices.
+By minimality of $U$, its extension at $j$ cannot contain $\theta_S$.
+The linear part after real combination lies both in this extension
+and on $\R\theta_S$, so is zero. Vanishing on $S$ removes the
+constant. By linearity this orthogonality holds also between the
+constructed tuples.
+
+At a vertex outside $S$, one chamber contributes at least three
+dimensions and the others give $N_0-1$ mutually orthogonal additional
+vectors. For $f\ge4$, $N_0+2\ge3\cdot2^{f-1}$. For $f=2,3$, the
+assumed upper bound is exactly $N_0+2$. A vertex off two facets would
+then give $2N_0>N_0+2$ mutually orthogonal vectors by the two facet
+constructions. Thus each vertex is off exactly one facet. To see
+that this again gives a simplex, for each facet pick a vertex off it.
+The corresponding nonnegative affine defining functions are linearly
+independent by evaluation at those vertices. There are at most $d+1$
+facets, and a bounded full-dimensional polytope needs at least $d+1$.
+Equivalently the facet normals must positively span $W_j$, and with
+$d+1$ facets any $d$ of the normals are independent. The intersection
+of the other $d$ facets determines the unique vertex off each facet.
+
+For any two distinct vertices $i,l$ the symbols minimizing at $i$ in
+fiber $j$, with other fibers unrestricted, now span \emph{all} of
+$V_l$. Indeed repeat the $N_0$-chamber argument with the facet opposite
+$l$ and with $i$ fixed. Its lower bound there is $N_0+2$.
+
+Choose a tuple supported at $i$ among the vertices, from a chamber
+minimizing at $v\ne i$. Write it at $j$ as a real combination of
+symbols $x_1,\ldots,x_b$ of this chamber. For any symbol $y$
+minimizing at $i$ in fiber $j$ the pairing with the tuple vanishes
+at all vertices, hence its linear part is zero. Write $w_{py}\in W$
+for the linear part of the pairing of $x_p,y$ before combination.
+Consider the system over $F$
+\begin{equation}\label{eq:kernel}
+ \sum_{p=1}^b z_p w_{py}=0\quad\text{in } W
+       \qquad(y\text{ minimizing at }i).
+\end{equation}
+In an $F$-basis of $W$ these rows span a finite-dimensional row space
+in $F^b$. Its kernel after extension at $j$ is spanned over $\R$ by
+the images of the $F$-kernel, by row reduction. It contains the real
+coefficients of our tuple. Since evaluation at $i$ is a real linear
+map nonzero on this kernel, some $F$-solution also has nonzero
+evaluation at $i$.
+
+Use that solution to combine the $x_p$ with coefficients
+$\sigma_j(z_p)$ in fiber $j$. Its uncentered pairing with each $y$
+in \eqref{eq:kernel} is constant there and vanishes at $v$. By the
+full spanning just proved the combination vanishes at every vertex
+$l\ne i$. Its centered self-pairing is the $j$-image of
+$\sum_{p,q}z_pz_q w_{p x_q}\in W$, by bilinearity. It is nonzero
+and normal to the facet opposite $i$. This contradicts the exclusion
+of $F$-rational normal lines and finishes the limiting argument.
+
+\subsection{A terminating search}\label{sec:effective}
+To make Proposition~\ref{prop:new} effective one must find a failed
+finite system without estimating a convergence rate. At step $n$
+use the first $n$ rounds with the same formal labels every time.
+Start with the centering of a tuple in $[-1,1]^e$, requiring its
+maximum fiber range to be at least $1-A_F/n$. Form further directions
+by the prescribed linear combinations, using $2tPG$ for full pairing
+directions, where the unknown matrices $G_i$ are the scaled Grams.
+For each direction $u$ require
+\[
+ u=0\quad\text{or}\quad \max_i d_i(u)\ge1-A_F/n.
+\]
+The diagonal for its symbol at $i\in I_j$ is $d_i(u)$ plus a common
+correction in $[0,A_F/n]$ for that symbol and fiber. Require $G_i$
+positive semidefinite and allow a positive semidefinite matrix $E_i$
+with diagonal at most $A_F/n$ such that $G_i-E_i$ is positive
+semidefinite of rank at most $h_f-1$.
+
+These finite systems are decidable by real quantifier elimination,
+including the minima by finite disjunctions. Coefficients are real
+algebraic. For fixed earlier rounds the diagonal bounds and
+Cauchy--Schwarz bound all variables uniformly in later $n$. Feasibility
+for unbounded $n$ would therefore give exactly the impossible limit
+above, including the module property and \eqref{eq:pair}. Search to
+the first infeasible $n$. Compute an upper bound $C$ for the normalized
+diagonals in these rounds by the earlier recursion using $H\ge1$.
+If $U$ bounds the old houses, take $H\ge n$ and $H>2U+4UtC$.
+Then old and mixed pairings have house less than $H$. A rank failure
+would realize the system, using the actual old projections for $E_i$.
+This proves Proposition~\ref{prop:new}.
+
+\subsection{Uniformity in the field}\label{sec:tree}
+\begin{proof}[Proof of Theorem~\ref{thm:A} and Corollary~\ref{cor:five}]
+Begin with $F=\Q$. At each field of degree $f<e$ use the finite
+list from Lemma~\ref{lem:old} and choose an integer threshold $M$
+from Proposition~\ref{prop:new}, also larger than twice the maximum
+old house. Stop there if $H\ge M$. Otherwise pass to $F(\theta)$.
+There are only finitely many possible next fields. For each
+$2\le a\le e$ enumerate monic integer polynomials of degree $a$
+with coefficient of $X^{a-i}$ bounded in absolute value by
+$\binom ai M^i$. Include all factors over $F$ giving totally real
+extensions of strictly larger absolute degree dividing $e$, with
+all possible embeddings. The degree increases, so this is a finite
+computable tree. Take $D_{e,t}$ at least the maximum discriminant
+of its degree-$e$ leaves, or 1 if there are none.
+
+Above this bound there is a proper stopping field. Old pairings
+belong to $\OF$ and their Gram is positive semidefinite at all its
+places since each extends to $K$. The two lemmas and the proposition
+give $4+4$ dimensions for $f=1$ and at least $3+3\cdot2^{f-1}$
+otherwise. Maximize the norm constants over the tree, including the
+bounded old norms. The finiteness assertion follows by Hermite's
+theorem. Finally choose three old vectors and two representatives
+independent modulo the selected old span. Hadamard at each embedding
+bounds the norm of their full determinant by $2^{5e}$ times the
+product of their five value norms. Only two cost $O(\sqrt D)$.
+\end{proof}
+
+\section{Quadratic extensions of a fixed field}\label{sec:relative}
+
+Write $R(F)$ for the least universal rank. For a fractional ideal
+$A$ of $F$ and $\tau\in\{+,-\}^f$, let $R_F(A,\tau)$ be the least
+rank of a quadratic $\OF$-lattice with values in $A$, definite with
+sign $\tau_j$ at each place $j$, representing all elements of $A$
+of signature $\tau$. We allow projective modules and require the
+quadratic values themselves to lie in $A$. Negation interchanges
+opposite signs. Multiplication of $A$ by a principal factor permutes
+the sign labels upon scaling the form.
+
+\begin{theorem}\label{thm:relative}
+Fix a totally real field $F$ of degree $f$. For all but finitely many
+totally real quadratic extensions $K/F$, if $A$ represents the module
+class of $\OK/\OF$, then
+\begin{equation}\label{eq:relative}
+ R(K)\ge R(F)+\tfrac12\sum_\tau R_F(A,\tau)
+ \ge R(F)+2^{f-1}
+ \begin{cases}4& f\text{ odd},\\3& f\text{ even}.\end{cases}
+\end{equation}
+The same holds in the classical category, requiring $B/2$ to have
+values in the coefficient ideal. If $A$ is principal and units
+realize all signatures, the middle expression is $(1+2^{f-1})R(F)$.
+\end{theorem}
+\begin{proof}
+Multiply $A$ and its form by a scalar of signature $\tau$ to reduce
+to positive values in an ideal $I$. Since $c^2\OF\subset I$ for a
+positive integer $c$, a space representing $I^+$ represents $\OF^+$
+after division of vectors by $c$. Lemma~\ref{lem:space} gives the
+second inequality.
+
+These least ranks are finite. For $x\in I^+$ of sufficiently large
+norm, Minkowski's theorem applied to $c\OF$ with half sides
+$\sqrt{\sigma_j x}/2$ gives a nonzero $z$ with $x-z^2\in I^+$.
+Thus indecomposables have bounded norm. After clearing denominators,
+ideal counting and the unit theorem give finitely many orbits of
+them modulo unit squares. Every positive element decomposes by
+decreasing trace, which has a positive discrete step on $I$.
+Use one diagonal coefficient per orbit repeated the Pythagoras
+number of $\OF$ times, finite by \cite[Corollary~3.3]{Lift}.
+This represents each sum by grouping its summands within each orbit.
+
+The quotient $\OK/\OF$ is torsion-free of rank one, hence projective.
+Fix one ideal $A$ in each class. A splitting extends $F$-linearly
+and gives
+\[
+ \OK=\OF\oplus A\theta,\qquad \pi(b+a\theta)=a .
+\]
+Order the lifts at each place $j$ by decreasing value of $\theta$
+and write $g_j$ for the positive difference. Subtracting the two
+rows in each pair in the embedding determinant gives
+\begin{equation}\label{eq:gaps}
+ \sqrt{D_K}=D_F\,NA\prod_j g_j .
+\end{equation}
+Multiplication of $\theta$ by a unit preserves the decomposition.
+By the unit theorem for the fixed $F$, balance $\log g_j$ modulo
+the unit lattice after subtracting their mean. Reordering the lifts
+gives $g_j\asymp_F D_K^{1/(2f)}=:H_0$.
+
+An infinite sequence of counterexamples has, on a subsequence,
+$D_K\to\infty$, a common $A$, and common bounded universal rank by
+the finiteness above. For every $b\in\OF^+$ choose an old
+representative. For each $0\ne a\in A$ take a representative of
+$\beta(a\theta)$ from \eqref{eq:lift}. At $j$ this target has one
+bounded component and one of size $\abs{\sigma_j a}g_j+O_F(1)$.
+The first lift is large exactly when $\sigma_j a>0$.
+
+For each fixed pair of symbols the $\pi$-image of its full pairing
+belongs to $A$ and is bounded at all embeddings. Indeed take the
+difference of the two lifted pairings and divide by $g_j$. If one
+symbol is old, the quotients tend to zero. For distinct new signatures,
+at a place where they differ both lifted pairings are $O(\sqrt{H_0})$,
+so the quotient there tends to zero. In each of these cases the
+image is eventually zero, since every nonzero element of $A$ has
+absolute norm at least $NA$. Such pairings are therefore in $F$.
+At an old-to-new pair they are bounded, by measuring at the small
+lift. At a pair of distinct new signatures they are $O(\sqrt{H_0})$
+at every embedding, by using a lift where at least one value is small.
+
+Pass to a diagonal subsequence on which old Grams and the $\pi$-images
+of all new pairings stabilize entry by entry, by discreteness. In each
+signature use the stabilized images divided by two as a Gram over $F$.
+Its diagonal is $a$ on the symbol indexed by $a$. At $j$ multiplying
+by $\tau_j$ gives the limit of the Gram of $B/2$ at the large lift
+divided by $g_j$, since the small-lift Gram divided by $g_j$ vanishes.
+It is positive semidefinite, of rank bounded by the ambient rank.
+The old Gram of $B/2$ has the same properties with positive sign.
+
+Quotient by the radical in each block. A nonsingular principal block
+spans, and inversion puts all symbol coordinates in a fixed finitely
+generated fractional module, since the pairings lie in $A/2$ or
+$\OF/2$. The $\OF$-span is finitely generated by Noetherianity.
+The diagonal values and full pairings give quadratic values in $A$
+or $\OF$, as required. In the classical case the half-pairings
+themselves have the required integrality. Thus these lattices realize
+the respective representation problems.
+
+At the first lift of one fixed place $j$ retain the old block and all
+signatures with $\tau_j=+$. Scale each new vector by $g_j^{-1/2}$.
+The mixed blocks tend to zero by the bounds above. Take finite
+principal blocks realizing each limiting rank. Their rank sum cannot
+exceed the common ambient rank, by continuity of minors. Exactly one
+signature from each opposite pair occurs, proving \eqref{eq:relative}.
+The assertion about principal ideals follows by choosing generators
+of all signs.
+\end{proof}
+
+\section{A polynomial Tartakowsky bound}\label{sec:individual}
+
+Let $\iv(L)$ be the integral ideal with valuations given by local
+determinants of $B$ in local module bases. Write $V=N\iv(L)$,
+$m=\rank L$, $l=em$ and $X=Na$ for $a\in O^+$. Set
+\[
+ U_l=2\cdot5^l(l+1)!,\quad C_{e,m}=2^{10em+10e}(1+U_l),\quad
+ c_{e,m}^{(0)}=(2^{-12}/m!)^e\,2^{-16e-5e(m-1)}.
+\]
+
+\begin{theorem}\label{thm:individual}
+Let $m\ge5$ and assume $a$ is represented by $L$ over the completed
+local ring at every finite place. Then $a$ is represented by $L$ if
+\begin{equation}\label{eq:individual}
+ X>\max\left\{4^eD^2,\
+ \left(2 C_{e,m}\big(c_{e,m}^{(0)}\big)^{-1}D^{m+1}V^{m+1+5(m-1)}\right)^8\right\}.
+\end{equation}
+There is no lower restriction on $D$.
+\end{theorem}
+
+\subsection{The torus and a disjoint choice of parameters}
+We give the Fourier calculation also for a nonzero integral ideal
+$\ia$ containing $a$ and all values of $L$. This will allow a local
+normalization in Section~\ref{sec:modules}. Write $A=N\ia$, $Z=X/A$,
+$J_{\ia}=\ia^{-1}J$, $a_i=\sigma_i(a)$ with the embeddings now
+indexed directly by $i$, and $\ee(s)=\exp(2\pi\ii s)$. In coordinates
+orthonormal for the real $B_i$, the covolume is
+$\covol(L)=D^{m/2}\sqrt V$. For a free module this follows by the
+embedding determinant. Passage from a free sublattice of finite
+index to $L$ divides the covolume by the index and $V$ by its square,
+as follows in local bases.
+
+On $\R^e/J_{\ia}$ with probability measure $A\sqrt D\,dx$ put
+\[
+ \Theta_L(x)=\sum_{v\in L}
+ \exp\left(-2\pi\sum_i Q_i(v_i)/a_i\right)
+ \ee\left(\sum_i x_i Q_i(v_i)\right).
+\]
+The coefficient at $a$ is $\exp(-2\pi e)$ times the number of
+representations, by absolute convergence and orthogonality.
+Centers $\xi\in K/J_{\ia}$ have conductor
+$\iq=\{b\in O:b\xi\in J_{\ia}\}$ and $q=N\iq$.
+There are at most $q$ centers per ideal by the order of
+$\iq^{-1}J_{\ia}/J_{\ia}$. Use parameters
+\[
+ x_i=\xi_i+t_i/a_i,\qquad W=\prod_i(1+|t_i|),\qquad w=qW .
+\]
+Here $t_i$ are real integration variables.
+
+\begin{lemma}\label{lem:cover}
+If $Z>4^eD^2$ these charts cover the torus with $w\le4^e\sqrt Z$.
+The parametrization is injective on $w\le\tfrac12\sqrt{Z/D}$,
+including the lifts of a single center.
+\end{lemma}
+\begin{proof}
+The lattice of $(b,xb-c)$ for $b\in O$, $c\in J_{\ia}$ has determinant
+$1/A$, by its block triangular description. Minkowski with half sides
+$2A^{-1/(2e)}\sqrt{a_i}$ and $2A^{-1/(2e)}/\sqrt{a_i}$ gives a
+nonzero point. If $b=0$, then $0<Nc\le2^e/\sqrt{AX}<1/(AD)$, which
+is impossible. For $\xi=c/b$ we have $q\le Nb$, so
+\[
+ qW\le\prod_i(\abs{b_i}+a_i\abs{x_i b_i-c_i})\le4^e\sqrt Z .
+\]
+If two small charts give the same point, their center difference
+adjusted by a period lies in $(\iq\iq')^{-1}J_{\ia}$. If nonzero
+its norm is at least $1/(ADqq')$. The parameters give at most
+$WW'/X\le1/(4ADqq')$. Thus the centers and parameters agree.
+\end{proof}
+
+Choose the injective regions first, then partition the remainder
+measurably using the first available chart and lift in a fixed
+enumeration. Each integral of an absolute value may be enlarged to
+the full covering range. When zero frequencies are extended to all
+centers and all parameters, the added regions have
+$w>\tfrac12\sqrt{Z/D}$.
+
+\subsection{Poisson summation and the finite factor}
+Let $L^\#=\{y:B(y,L)\subset O\}$. Testing the trace pairing also on
+$O$-multiples shows that the Euclidean dual of $\iq L$ is
+$\iq^{-1}J L^\#$. On the cosets of $\iq L$ the center phase is
+constant since $B(L,L)\subset\ia$. The finite quotient has size
+$q^m$ by local freeness. Transforming the Gaussian
+$\exp(-\pi(1-\ii t_i)\norm{v_i}^2/a_i)$ gives
+\begin{align}
+ \Theta_L(\xi+t/a)
+ &=\frac{X^{m/2}}{\covol(L)}\prod_i(1-\ii t_i)^{-m/2}
+ \sum_{y\in\iq^{-1}J L^\#} S_\xi(y)
+ \exp\left(-\pi\sum_i\frac{a_i B_i(y_i,y_i)}{1-\ii t_i}\right),
+ \label{eq:poisson}\\
+ S_\xi(y)&=q^{-m}\sum_{v\in L/\iq L}
+ \ee\big(\Tr(\xi Q(v)+B(y,v))\big).\label{eq:finite}
+\end{align}
+Take the branch positive at the origin. The common factor extracted
+from the coefficient integral, since $dx=dt/X$, is
+\begin{equation}\label{eq:factor}
+ A\sqrt D\,X^{m/2-1}/\covol(L).
+\end{equation}
+In what follows all main terms and errors are measured inside this
+positive factor.
+
+Locally at $\ip^b\Vert\iq$ divide $B$ by a generator of $\ia_\ip$.
+Let $g$ be the product of the sizes of the kernels of these integral
+matrices modulo $\ip^b$. Squaring \eqref{eq:finite} and differencing
+by $h$ leaves a sum over this kernel alone. Indeed averaging the
+linear character $\ee(\Tr(\xi B(h,v)))$ over $v$ gives zero unless
+$B(h,L)\subset\iq\ia$, by the conductor and $O$-linearity.
+Consequently
+\begin{equation}\label{eq:gauss}
+ \abs{S_\xi(y)}\le q^{-m/2}\sqrt g,\qquad
+ g\le N(\iv(L)\ia^{-m}).
+\end{equation}
+An elementary divisor of valuation $b'$ contributes
+$(N\ip)^{\min(b,b')}$ by Smith normal form. This uses no diagonal
+splitting of quadratic lattices at dyadic primes.
+
+\subsection{The zero frequency}
+Extension to all center integrals gives the zero-frequency expression
+\begin{equation}\label{eq:main}
+ \mathcal J_m\mathfrak S,\qquad
+ \mathcal J_m=\left(\frac{(2\pi)^{m/2}\exp(-2\pi)}
+ {\Gamma(m/2)}\right)^e,\qquad
+ \mathfrak S=\sum_{\xi\in K/J_{\ia}} S_\xi(0)\ee(-\Tr(\xi a)).
+\end{equation}
+Indeed Fourier inversion at 1 of the gamma density of shape $m/2$
+and rate $2\pi$ evaluates the integral of
+$(1-\ii t)^{-m/2}\ee(-t)$. In particular
+$\mathcal J_m\ge(2^{-12}/m!)^e$. The real integrals converge absolutely.
+So does the series by \eqref{eq:gauss} and
+$\sum_{\iq}q^{1-m/2}=\zeta_K(m/2-1)<\infty$.
+
+The series is the product of the densities
+\begin{equation}\label{eq:density}
+ \rho_\ip=\lim_{b\to\infty}P^{-b(m-1)}
+ \#\{v\in L/\ip^bL:Q(v)-a\in\ip^b\ia\},\qquad P=N\ip .
+\end{equation}
+In fact, summing over conductors dividing $\ib$ and averaging
+\eqref{eq:finite} over $L/\ib L$ gives exactly the normalized count
+modulo $\ib\ia$, by orthogonality on $\ib^{-1}J_{\ia}/J_{\ia}$.
+The Chinese remainder theorem factors it. First using prime powers,
+then arbitrary finite sets of primes, gives the limits and product
+by absolute convergence. At an odd prime with unimodular normalized
+Gram, \eqref{eq:gauss} gives
+\begin{equation}\label{eq:good}
+ \abs{\rho_\ip-1}\le\sum_{b\ge1} P^{-b(m/2-1)}
+ \le2P^{-3/2}<1/2 .
+\end{equation}
+The product over any such primes is at least $2^{-16e}$, using
+$\log(1-x)\ge-2x$ for $0\le x\le1/2$ and
+$\sum_\ip P^{-3/2}\le e\sum_{n\ge2}n^{-3/2}\le2e$.
+
+\subsection{Scalar lifting, including ramified dyadic primes}
+In local coordinates divide both polynomial and target by a generator
+of $\ia_\ip$. If a solution of the resulting equation has least
+partial derivative valuation $d$, then
+\begin{equation}\label{eq:hensel}
+ \rho_\ip\ge P^{-(2d+1)(m-1)} .
+\end{equation}
+Indeed keep the $m-1$ other coordinates fixed to precision $2d+1$,
+varying them arbitrarily at every higher precision. The remaining
+one-variable polynomial still has derivative of valuation $d$ at
+the original coordinate and error of valuation $>2d$. Scalar Hensel
+lifting supplies a root congruent to that coordinate modulo
+$\ip^{d+1}$. Counting the choices gives \eqref{eq:hensel}.
+
+For Theorem~\ref{thm:individual} take $\ia=O$. Write
+$v=\ord_\ip\iv(L)$, $b_2=\ord_\ip(2)$, and $s_0=v+b_2$.
+Suppose $s_0\ge1$. If $\ord_\ip a\le2v$, any local solution $x$
+has derivative ideal $B(x,L_\ip)$ containing $2a$, so $d\le2s_0$.
+Otherwise the local space is isotropic by the dimension-five theorem
+over finite extensions of $\Q_p$ \cite[63:21]{OM}. Scale a nonzero
+isotropic vector to a primitive integral vector. Its derivative has
+valuation at most $v$, since multiplying the Gram by its adjugate
+gives the determinant times the identity. The error in the target
+has valuation $\ge2v+1$, so scalar lifting in a coordinate of least
+derivative valuation gives a solution retaining that valuation.
+This second construction works without assuming local representability.
+
+Since $2d+1\le5s_0$, multiplying \eqref{eq:hensel} at these primes
+and using $\prod P^{b_2}=2^e$ gives
+\begin{equation}\label{eq:mainlower}
+ \mathcal J_m\mathfrak S\ge c_{e,m}^{(0)}V^{-5(m-1)} .
+\end{equation}
+In particular the valuation of 2 has been included even at wildly
+ramified places.
+
+\subsection{The individual error estimate}
+Still take $\ia=O$. Give the dual lattice the squared length
+\[
+ \mathcal R_t(y)^2=\sum_i a_i B_i(y_i,y_i)/(1+t_i^2).
+\]
+Locally the inverse Gram has entries in $\iv(L)^{-1}$. Writing
+$B(y,y)$ in terms of the pairing column against a local basis uses
+this inverse only once. Hence a nonzero $y\in\iq^{-1}J L^\#$ has
+$0\ne B(y,y)\in\iv(L)^{-1}\iq^{-2}J^2$. It follows that
+\[
+ \mathcal R_t(y)\ge
+ \sqrt e\left(\frac{X}{VD^2q^2\prod_i(1+t_i^2)}\right)^{1/(2e)}
+ \ge s^{-1/e},\quad s=\frac{D\sqrt V\,w}{\sqrt X}.
+\]
+Here positivity, the ideal norm and the arithmetic-geometric mean
+inequality were used in that order.
+
+The Gaussian sum of $\exp(-\pi\mathcal R_t(y)^2)$ over nonzero
+points is at most $U_l s^{1/4}\max(1,s^m)$. For $s\le1$, use shells
+$[j,j+1)s^{-1/e}$, $j\ge1$. Disjoint balls of half the minimum
+spacing give at most $(2j+3)^l$ points per shell. The exponential
+series bounds the weight by $(l+1)!(js^{-1/e})^{-2l-2}$. Use
+$2j+3\le5j$ and $\sum_{j\ge1}j^{-l-2}\le1+1/(l+1)$.
+For $s>1$ use unit shells with at most $(2j+3)^l s^m$ points for
+$j\ge0$. The same estimate for $j\ge1$ leaves room in $U_l$ for
+the initial $3^l s^m$.
+
+Counting at most $q$ centers per ideal gives
+\begin{equation}\label{eq:int}
+ \sum_\xi q^{-m/2}\int_{\R^e}
+ \prod_i(1+t_i^2)^{-m/4} w^{1/4}\,dt
+ \le 2^{em}\zeta_K(m/2-5/4)\le2^{em}5^e.
+\end{equation}
+Indeed each one-dimensional integral is at most
+$2^{m/4}\int_\R(1+|t|)^{-m/2+1/4}dt\le2^m$.
+The zeta exponent is at least $5/4$ and
+$\zeta_K(z)\le\zeta(z)^e$ for real $z>1$.
+
+On our cover $s\le4^eD\sqrt V$. Thus \eqref{eq:gauss} and
+\eqref{eq:int} bound the nonzero frequencies inside \eqref{eq:factor}
+by
+\[
+ 2^{em}5^e\sqrt V\, U_l(D\sqrt V)^{1/4}
+          (4^eD\sqrt V)^m X^{-1/8}.
+\]
+For the added zero-frequency regions use
+$1\le w^{1/4}2^{1/4}(D/X)^{1/8}$ there. Their cost is at most
+$2^{em}5^e\sqrt V\,2^{1/4}(D/X)^{1/8}$.
+Together the two errors are bounded by
+\[
+ C_{e,m}D^{m+1}V^{m+1}X^{-1/8}.
+\]
+Under \eqref{eq:individual} this is smaller than half the lower bound
+\eqref{eq:mainlower}. The coefficient is positive, completing the
+proof of Theorem~\ref{thm:individual}.
+
+\section{Small columns and local normalization}\label{sec:modules}
+
+We now work toward Theorem~\ref{thm:B}. All constants may depend
+effectively on $e$, on the finite data in the tree for $t=1$, and
+on indicated slack parameters. We use $D$ sufficiently large.
+It will suffice to assume initially that the lattice $L$ passes
+all tests through $C_eD$ for a suitable constant. We construct
+a sublattice for each target $a$, keeping a fixed diagonal block
+available for the Fourier estimate.
+
+\subsection{Small representatives and ideal boxes}
+We use the projected-shortest basis estimate of
+\cite[Lemma~2.1]{ChenR}. In dimension $n$, writing $h_i$ for the
+orthogonalized lengths, one has size-reduction coefficients at most
+$1/2$ in modulus, $h_{i+1}\ge\sqrt3\,h_i/2$, covering radius at most
+$(\sum h_i^2)^{1/2}/2$, and a dual vector of length $1/h_n$.
+In particular $h_i\asymp_n\lambda_i$ for the successive minima.
+Indeed the first $i$ basis lengths are $O_n(h_i)$, and among $i$
+independent short vectors one projects nontrivially off the first
+$i-1$ basis vectors, where the shortest projected length is $h_i$.
+
+Every residue class modulo an integral ideal $\ib$ has a totally
+positive representative $b$ with
+\begin{equation}\label{eq:small}
+ Nb\le (4e\,2^e)^e D\,N\ib.
+\end{equation}
+The dual $\ib^{-1}J$ has minimum at least $\sqrt e(DN\ib)^{-1/e}$
+by norms. The preceding estimate gives covering radius at most
+$R_0=e2^e(DN\ib)^{1/e}$. Approximate $2R_0\one$ by the required coset.
+
+\begin{corollary}[A criterion given five vectors]\label{cor:given}
+Suppose $L$ contains five independent vectors with full determinant
+ideal $\iv_5$ of norm $V_5$. Put
+\[
+ B_0=(4e\,2^e)^e D(2^eV_5)^5,\qquad V_*=2^e V_5 B_0 .
+\]
+It suffices for universality to test through the maximum of $B_0$
+and the two bounds in \eqref{eq:individual} evaluated at $V=V_*$
+for $m=5,6$.
+\end{corollary}
+\begin{proof}
+Use the construction of \cite[Theorem~10.2]{KMVY}. Given $a$, choose
+$b\equiv a\bmod(2\iv_5)^5$ by \eqref{eq:small}, so $Nb\le B_0$.
+Adjoin a representative $y$ of $b$ to the free module on the five
+vectors. If dependent, it gives a possibly nonfree enlargement with
+determinant norm at most $V_5$. Otherwise orthogonal projection gives
+determinant norm at most $2^eV_5 Nb$.
+
+Outside $2\iv_5$, \eqref{eq:good} on the original module gives local
+solubility by compactness. At the remaining primes write
+$v=\ord_\ip\iv_5$, $s_0=v+\ord_\ip(2)$. For $\ord_\ip a\ge2v+1$
+use the primitive zero in the original module. Otherwise
+$\ord_\ip(2b)\le2s_0$ and $5s_0>4s_0$, so Hensel at 1 solves
+$bz^2=a$, giving the local vector $zy$. Apply
+Theorem~\ref{thm:individual} to the enlarged module for targets
+above the tests.
+\end{proof}
+
+Combining Corollaries~\ref{cor:five} and \ref{cor:given} gives
+$B_0\ll D^6$,
+$V_*\ll D^7$ and the coarse exponent
+$8\max_{m=5,6}\{m+1+7(m+1+5(m-1))\}=1848$. We now use the
+additional directions to keep the cost of the determinant much
+smaller. The next estimate for translated ideal boxes complements
+the dual lattice count in \cite[\S3.1]{ChenR}.
+
+\begin{lemma}\label{lem:box}
+In a translate of a fractional ideal $I$ the number of points in a
+box of product of half lengths $B_0$ is
+\[
+ \ll_e 1+\sqrt{Dz}+\sqrt D\,z,\qquad z=B_0/(D\,NI).
+\]
+\end{lemma}
+\begin{proof}
+Scale the box to the unit cube. The scaled lattice has covolume
+$1/(\sqrt D\,z)$ and first minimum $\gg_e(Dz)^{-1/e}$ by the norm
+of an element. Its dual, obtained by the inverse scaling from
+$I^{-1}J$, has minimum $\gg_e z^{1/e}$, so the last minimum is
+$\ll_e z^{-1/e}$. Counting possible basis coefficients from the last
+backwards gives at most $\prod_i(1+O_e(1)/h_i)$ points, independently
+of translation. If $k$ minima are at most 1, this is
+$\ll_e\prod_{i\le k}\lambda_i^{-1}$. The first minimum bounds this
+product by $O_e((Dz)^{k/e})$. Using the covolume and bounding the
+last $e-k$ minima from above gives also $O_e(\sqrt D\,z^{k/e})$.
+For $z\le1$ use the first if $k\le e/2$ and the second otherwise.
+For $z\ge1$ use the second.
+\end{proof}
+
+\subsection{Choosing the columns}
+Use Lemma~\ref{lem:old} at the stopping field. Diagonalize the
+selected old block over $F$ and clear denominators, giving orthogonal
+vectors $u_i\in L$ with $Q(u_i)=c_i\in\OF^+$. These choices are from
+a finite list of Grams. Its rank $r$ is four, or three with space
+isotropic at all finite places even after extension to $K$. If $e$
+is odd or $K$ primitive then $r=4$ (all possible $f$ are odd in
+the first case, and $f=1$ in the second).
+
+Use Proposition~\ref{prop:new} to take four new representatives for
+$r=4$ or six for $r=3$, independent modulo the old span. In the
+latter case $f\ge2$. Project off the old space and multiply by a
+fixed positive integer clearing the denominators $2c_i$ of the
+projection. The resulting vectors $v_j$ lie in $L$. Projection
+decreases all real lengths, so $NQ(v_j)\ll\sqrt D$.
+
+Let $S$ consist of the primes of $K$ over a fixed finite set of
+rational primes containing 2 and the supports of the old coefficients
+and clearing factors. The residue sizes, number of places in $S$,
+and valuations of the old determinant there are bounded. Choose an
+integer $C$ exceeding twice each of these determinant valuations
+plus four. Locally the old lattice represents every target of
+valuation at least $C$. For an isotropic space use the primitive
+zero argument of Section~\ref{sec:individual}. For an anisotropic
+quaternary space, adjoining the negative target makes the space
+isotropic in dimension five, so a nonzero target is represented over
+the field. A primitive integral vector has value of valuation at most
+twice the determinant valuation, since otherwise lifting to zero
+would preserve primitivity. Writing a field vector as a primitive
+one times a power of a uniformizer shows that a representation of a
+target of valuation $\ge C$ is integral.
+
+Fix $a\in O^+$. Choose $b\in O^+$ congruent to $a$ at all places
+of $S$ to one precision exceeding $2(C+\max_{\ip\in S}\ord_\ip 2)+2$.
+The modulus has bounded norm, so \eqref{eq:small} gives $Nb\ll D$.
+Take $y\in L$ representing $b$. If $y$ is independent of the chosen
+columns, append its cleared projection off the old space as the last
+$v_j$. In either case $y$ belongs to the resulting $K$-space.
+With $s$ new columns and $m=r+s$, define $u'_j$ by the following table,
+so that $NQ(v_j)\ll D^{2u'_j}$. Here $u'_j$ is a numerical weight,
+distinct from the old vector $u_i$.
+\[
+\begin{array}{ccccl}
+ \toprule
+ r&s&m&\text{initial weights}&\text{additional weight}\\
+ \midrule
+ 4&4&8&4\times(1/4)&\text{none}\\
+ 4&5&9&4\times(1/4)&1/2\\
+ 3&6&9&6\times(1/4)&\text{none}\\
+ 3&7&10&6\times(1/4)&1/2\\
+ \bottomrule
+\end{array}
+\]
+
+\subsection{The module for a target}\label{sec:local}
+Start with the free module
+$\bigoplus_i O u_i\perp P_0$, where $P_0=\sum_j O v_j$.
+Leave it unchanged outside $S$. For $\ip\in S$ put $w_\ip=\ord_\ip a$.
+When $w_\ip<C$, enlarge the local module by $O_\ip y$.
+Scalar lifting at 1 for $b z^2=a$ applies because the initial error
+has valuation $>2\ord_\ip(2b)$. This gives a representation by $zy$
+with bounded derivative valuation, by pairing with itself.
+
+When $w_\ip\ge C$ and $r=3$, leave the module unchanged and use a
+primitive old zero for lifting. For $w_\ip\ge C$ and $r=4$ let $n_\ip$
+be the least valuation of a nonzero value of $Q$ on $(P_0)_\ip$.
+It equals the minimum coefficient valuation of the polynomial, by
+evaluation on basis vectors and their pairwise sums. Define
+\[
+ d_\ip=2\max\left(0,\left\lfloor
+ \frac{\min(w_\ip,n_\ip)-C}{2}\right\rfloor\right)
+\]
+in this case and $d_\ip=0$ elsewhere. Multiply the old local module
+by $\pi^{d_\ip/2}$ for a local uniformizer $\pi$. Set
+\begin{equation}\label{eq:normalize}
+ \ic=\prod_\ip\ip^{d_\ip/2},\qquad \ia=\ic^2,\qquad
+ A=N\ia,\qquad X=Na,\qquad Z=X/A .
+\end{equation}
+The prescriptions glue to a lattice $M\subset L$ in the chosen
+space. Indeed they differ from the initial lattice at finitely many
+places and lie between a common multiple and a fractional multiple
+of it, so one can use the Chinese remainder theorem on the finite
+quotient. We have $a\in\ia$, $Q(M)\subset\ia$ and $P_0\subset M$.
+From any initial new column it follows that $1\le A\ll D^{1/2}$.
+
+Consider a high place in $S$ for $r=4$. Divide target and polynomial
+in the prescribed local basis by $\pi^{d_\ip}$. The old polynomial
+is restored, $w'=w_\ip-d_\ip\ge C$, and $n'=n_\ip-d_\ip\ge0$
+satisfies $\min(w',n')\le C+1$. For $w'\le C+3$ the old block gives
+a solution with bounded derivative valuation by self-pairing.
+Otherwise take a new value of valuation $n'$, multiplying its vector
+by a power of $\pi$ so the new valuation is $C$ or $C+1$.
+The difference from the normalized target has that same valuation.
+Represent it by the old block, again with bounded derivative.
+This accounts for every high place, including an anisotropic old
+quaternary space. By \eqref{eq:hensel} the densities \eqref{eq:density} for
+the ideal in \eqref{eq:normalize} are bounded below at all places of
+$S$ by a fixed positive number.
+
+Outside $S$ a nonsingular ternary subform of the old block over the
+odd residue field contains a hyperbolic plane. In coordinates with
+plane term $xy$, one can choose $x\ne0$ and all coordinates except
+$y$ arbitrarily, then solve uniquely for $y$. The solutions are
+nonsingular, so lifting gives density at least $1-P^{-1}$. Away
+also from the determinant of $P_0$ use \eqref{eq:good}. Hadamard
+bounds that determinant norm by $O(D^{2\sum_j u'_j})$. For every
+$\nu>0$ the product of the remaining $1-P^{-1}$ is $\gg_\nu D^{-\nu}$.
+Indeed for large $P$ use $1-P^{-1}\ge P^{-\nu'}$ with $\nu'$ as
+small as needed, treating bounded residue sizes separately.
+We have proved for the coefficient of $M$ normalized by
+\eqref{eq:factor} that
+\begin{equation}\label{eq:strongmain}
+ \mathcal J_m\mathfrak S\gg_\nu D^{-\nu}.
+\end{equation}
+
+\subsection{Separating the old coordinates}
+Let $P$ now denote the intersection of $M$ with the new space and put
+\[
+ M_0=\bigoplus_i\ic u_i\ \perp\ P .
+\]
+The index $[M:M_0]$ is bounded. The only possible contribution is at
+places with $w_\ip<C$ in $S$. There old projection modulo the old
+module has kernel $(M_0)_\ip$ and denominators dividing the fixed
+$2c_i$, by integrality of pairings with $u_i$. Thus $\Theta_M$ is a
+bounded sum over cosets $z+M_0$, $z\in M$. In Poisson summation on
+such a coset replace $v$ by $z+v$ in \eqref{eq:finite}, summing over
+$M_0/\iq M_0$. The real Gaussian is unchanged. After removing constant
+phases, the finite sum factors into old coordinates and the new
+space, because
+\[
+ Q(z+v)=Q(z)+B(z,v)+Q(v).
+\]
+Each nonconstant term belongs to $\ia$ on $M_0$. There is a factor
+$[M:M_0]^{-1}$ relative to \eqref{eq:factor} for $M$. At frequency
+zero the average over the cosets equals the finite factor for $M$,
+by averaging the periodic character first on $M/\iq M_0$ and then
+on $M/\iq M$. We use \eqref{eq:strongmain} for $M$ itself.
+
+\section{Counting the allowed frequencies}\label{sec:frequencies}
+On the cover of Lemma~\ref{lem:cover} put
+\begin{equation}\label{eq:weights}
+ R=qW/\sqrt Z,\quad a_0=\min(\log_D A,1/2),\quad
+ u_j^*=u'_j-a_0/2,\qquad U=\sum_{j=1}^s u_j^* .
+\end{equation}
+In \eqref{eq:weights} truncating the exponent costs only a bounded
+factor since $A\ll D^{1/2}$. We have $A\asymp D^{a_0}$, $R\le4^e$
+and $a_0=0$ for $r=3$.
+The normalized determinant
+\[
+ \iv_0=(\det(B(v_j,v_k))_{j,k\le s})\ia^{-s}
+\]
+is integral, with $N\iv_0\ll D^{2U}$ by Hadamard.
+
+\subsection{Kernel and support}
+Let $g$ be the kernel size modulo $\iq$ of the Gram on $P$ divided
+locally by a generator of $\ia$. The new finite factor is bounded
+by $q^{-s/2}\sqrt g$ by differencing, also on a shifted module.
+For a fixed center and shift, translating the finite sum by a member
+of this kernel multiplies it by a constant phase. For any frequency
+on the support that phase must be 1. Dividing the conditions for two
+frequencies shows that the difference of their linear characters
+annihilates the kernel.
+
+In local module bases the linear coefficients are in
+$\iq^{-1}J/J$, a free rank-one module over $O/\iq$ after choosing
+local generators. The additive trace pairing with $O/\iq$ is perfect.
+Under these identifications the kernel annihilator is the image of
+the transposed normalized Gram. Indeed inclusion follows by pairing,
+and both groups have size $q^s/g$ by Smith form and duality.
+The primitive center contributes a unit multiple, which does not
+change this image.
+
+Record a new dual vector $y$ by the $s$ coordinates $B(y,v_j)$
+in $\iq^{-1}J$. These determine it since $P_0$ spans the new space.
+Let $\mathcal H\subset(\iq^{-1}J)^s$ be the full preimage modulo $J$
+of the preceding image restricted to $v_1,\ldots,v_s$. Its index
+is at least $g$ since restriction cannot increase cardinality.
+Its reduction contains the image for $P_0$, obtained by restricting
+both arguments. A nonempty support lies in a translate of
+$\mathcal H$. The translate need not contain zero, especially at 2.
+
+Project $\mathcal H$ onto the first coordinate, then project the
+kernel onto the second, and so on. Each successive image is an ideal
+$\ih_j\iq^{-1}J$ containing $J$. With $h_j=N\ih_j$ and
+$\id=\gcd(\iq,\iv_0)$, we have
+\begin{equation}\label{eq:indices}
+ g\le\prod_{j=1}^s h_j\le N\iv_0,\qquad \ih_j\mid\id .
+\end{equation}
+Indeed the product is the index by successive projection. Locally
+its valuation as an ideal index (the module length) is at most
+the valuation of $\iv_0$, by the image inclusion and Smith form.
+Each section length is bounded by this sum and by $\ord_\ip\iq$.
+Moreover, the product of the first $k$ indices is the index of the
+projection onto the first $k$ coordinates. Restricting both arguments
+to these $k$ columns gives
+\begin{equation}\label{eq:prefix}
+ \prod_{j\le k}h_j
+ \le N\big((\det(B(v_i,v_j))_{i,j\le k})\ia^{-k}\big)
+ \ll D^{2\sum_{j\le k}u_j^*}.
+\end{equation}
+
+\subsection{Gaussian boxes}
+In a ball $\mathcal R_t(y)\le J_0$, $J_0\ge1$, the product of the
+half lengths for coordinate $B(y,v_j)$ is at most
+\[
+ 2^{e/2}J_0^e W\sqrt{NQ(v_j)}/\sqrt X
+\]
+by Cauchy--Schwarz at each embedding. After fixing previous coordinates
+each nonempty section lies in a translate of $\ih_j\iq^{-1}J$.
+The parameter $z$ in Lemma~\ref{lem:box} is thus
+$\ll J_0^e R D^{u_j^*}/h_j$. Distribute the factor $\sqrt g$
+using \eqref{eq:indices}, putting $\sqrt{h_j}$ into each count and
+using $h_j\ge1$ in the last term. Summing shells against the Gaussian
+absorbs every fixed power of $J_0$. The new sum in absolute value,
+after extracting $q^{-s/2}$, is at most a constant times
+\begin{equation}\label{eq:newbound}
+ \prod_{j=1}^s
+ \left(\sqrt{h_j}+D^{(1+u_j^*)/2}R^{1/2}+D^{1/2+u_j^*}R\right).
+\end{equation}
+
+An old dual coefficient relative to $u_i$ lies in
+\begin{equation}\label{eq:oldideal}
+ I_i=(2c_i)^{-1}\ic^{-1}\iq^{-1}J,\qquad
+ NI_i\asymp(\sqrt A\,qD)^{-1}.
+\end{equation}
+Its box has product of half lengths $\ll J_0^e W/\sqrt X$.
+Thus $z\ll J_0^e R$. The normalized old kernel is bounded since
+$\ic^2=\ia$. Lemma~\ref{lem:box} and $R\le4^e$ give, after extracting
+$q^{-1/2}$, the individual Gaussian bound
+\begin{equation}\label{eq:oldbound}
+ \ll 1+\sqrt{DR}+\sqrt D\,R\ll(1+DR)^{1/2}.
+\end{equation}
+
+A nonzero dual vector has a nonzero old coefficient or a nonzero
+new pairing coordinate. Compare the boxes at its actual radius
+with the minimum possible norms $NI_i$ or $1/(qD)$, respectively,
+without restricting to support. It follows that
+$\mathcal R_t(y)^e D R D^{\max_j u_j^*}\gg1$. In particular, for
+fixed $\eta>0$, the range
+\begin{equation}\label{eq:tiny}
+ R<D^{-1-\max_j u_j^*-\eta}
+\end{equation}
+contributes $O_{\eta,L_0}(D^{-L_0})$ to the nonzero frequencies for
+every $L_0>0$. Indeed half the Gaussian gives
+$\exp(-cD^{2\eta/e})$. The remaining half satisfies the same box
+estimates with polynomial cost in $D$, and
+$\sum_{\iq}q^{1-m/2}\int_{\R^e}W^{-m/2}dt$ converges. This bound
+is uniform even for unbounded $X$.
+
+\section{The direct polynomial criterion}\label{sec:direct}
+
+\begin{proposition}\label{prop:plain}
+For sufficiently large $D$ in fixed degree, $T(K)\ll_{e,\eps}D^{5+\eps}$.
+\end{proposition}
+
+\subsection{Summing the conductors}
+Put $\sigma=m/2-2$ and fix a small $\nu>0$. We use
+$\#\{\iq:N\iq\le Y\}\le\zeta(1+\nu)^eY^{1+\nu}$.
+An ideal of norm $n$ has at most $\tau(n)^e\ll_{e,\nu}n^\nu$
+ideal divisors, where $\tau$ is the integer divisor function.
+Indeed at most $e$ primes lie above each rational prime. The last
+bound follows by absorbing $b+1$ in $p^{\nu b/e}$ for large $p$
+and taking a finite constant for each smaller prime. For a related use of
+divisor counts with bounded products in the codifferent see
+\cite[\S2]{ChenR}.
+
+Take dyadic ranges of $q$ and $W$ on the cover outside
+\eqref{eq:tiny}. We use their typical sizes in bounds up to constants.
+The range in $t$ has volume $O_e(W(1+\log W)^{e-1})$ by subdividing
+the $1+|t_i|$ dyadically. The absolute archimedean weight in
+\eqref{eq:poisson} is $\ll W^{-m/2}$. After extracting $q^{-m/2}$
+from the finite sums the common bound for the sum and integral
+in a range, before the remaining frequency factors, is
+\begin{equation}\label{eq:common}
+ (DX)^{O_e(\nu)} Z^{-\sigma/2}R^{-\sigma} W^{-1}.
+\end{equation}
+Indeed the powers are $q^2 W(qW)^{-m/2}$, counting at most $q$
+centers per ideal. Logarithms, including the number of ranges, are
+absorbed in the small powers. With $\id=\gcd(\iq,\iv_0)$ fixed,
+divisibility gives a further factor $(N\id)^{-1}$ by counting ideals
+after division by $\id$. The number of choices of $\id$ is
+$\ll_\nu D^{O(\nu)}$.
+
+For later use, if we retain a saving $(N\id)^{-(1-\delta)}$ with
+$0\le\delta\le1$, a subset $I_0$ of $k$ choices of $\sqrt{h_j}$ in
+\eqref{eq:newbound} costs
+\begin{align}
+ (N\id)^{-(1-\delta)}\prod_{j\in I_0}\sqrt{h_j}
+ &\ll D^{H(k,\delta)},\label{eq:H}\\
+ H(0,\delta)&=0,\qquad
+ H(k,\delta)=U\max\{0,1-2(1-\delta)/k\}\quad(k>0).\notag
+\end{align}
+For $k>0$ use $N\id\ge\max_{I_0}h_j\ge(\prod_{I_0}h_j)^{1/k}$
+and $\prod_{I_0}h_j\ll D^{2U}$. This is pointwise, so the section
+indices need not be fixed in the summation.
+
+The added zero-frequency tail of \eqref{eq:main} can be bounded
+separately. By \eqref{eq:gauss} its kernel factor is $O(D^U)$,
+since $M$ contains $\bigoplus_i\ic u_i\perp P_0$ and enlargement
+decreases the determinant norm. On $qW>\tfrac12\sqrt{Z/D}$ insert
+the majorant $(2qW\sqrt{D/Z})^{\sigma-\nu}$ for 1. The remaining
+ideal sum has exponent $1+\nu$ and the real weight is $W^{-2-\nu}$.
+The tail is
+\begin{equation}\label{eq:tail}
+ \ll_\nu D^{U+\sigma/2}Z^{-\sigma/2+\nu/2}.
+\end{equation}
+For $X\ge D^4$ this saves a fixed power of $D$ for all four types.
+Indeed $U\le2$, $a_0\le1/2$ and $\sigma\ge2$.
+
+\subsection{Checking the direct exponent}
+Write $X=D^p$ and $R=D^{-\rho}$ up to bounded factors. In the
+direct estimate take $\delta=0$, drop $W^{-1}$, and use
+\eqref{eq:oldbound} for each old coordinate. Equations
+\eqref{eq:newbound}, \eqref{eq:common} and \eqref{eq:H} give,
+apart from arbitrarily small powers, the exponent
+\begin{align}
+ F(p,\alpha,\delta,E;I_0)
+ ={}&\sigma\big(\rho-(p-a_0)/2\big)+\alpha(1-\rho)_+
+       +E+H(k,\delta)\notag\\
+ &+\sum_{j\notin I_0}
+ \max\left\{\tfrac12+u_j^*-\rho,\ (1+u_j^*-\rho)/2\right\},
+ \label{eq:budget}
+\end{align}
+where here $\alpha=r/2$ and $E=0$. The two arguments $\delta,E$
+will also express the effect of averaging in the next section.
+We write $z_+=\max(0,z)$.
+
+For fixed subset this function is convex in $(a_0,\rho)$, being
+affine plus maxima of affine functions. Up to $O(\eta)$ in the
+exponent from \eqref{eq:tiny} and bounded multiplicative constants,
+the region is
+\begin{equation}\label{eq:vertices}
+ 0\le a_0\le1/2,\qquad 0\le\rho\le1+\max_j u_j^* ,
+\end{equation}
+with $a_0=0$ if $r=3$. The upper endpoint in $\rho$ is affine in
+$a_0$. Thus evaluate at the endpoints in $a_0$, and both endpoints
+in $\rho$ there. For fixed $k$, drop the $k$ smallest weights since
+each retained term increases with the weight. In particular, writing
+$u=1/4-a_0/2$, $b=1$ if the last column was appended and $b=0$
+otherwise, the final sum for $k<s$ is
+\[
+ (s-k-b)M(u)+b M(u+1/4),\quad
+ M(x)=\max\{1/2+x-\rho,(1+x-\rho)/2\}.
+\]
+For $k=s$ the sum is zero. Substitution gives
+\[
+\begin{array}{c|rrrr}
+ (r,s)&(4,4)&(4,5)&(3,6)&(3,7)\\ \hline
+ \max F(5,r/2,0,0;I_0)&0&-1/4&-1/4&-1/2
+\end{array}
+\]
+over $0\le k\le s$ and these vertices. For example the first zero
+occurs at $a_0=\rho=k=0$, giving $-5+2+4(3/4)=0$.
+
+For $X\ge D^{5+\eps}$ we gain $(X/D^5)^{-\sigma/2}$ relative to
+the table. First choose $\eta$ and then $\nu$ sufficiently small in
+terms of $e,\eps$. Since $X=D^5(X/D^5)$, this gain absorbs
+$D^{O(\eta)}(DX)^{O_e(\nu)}$ and gives $o(D^{-\nu})$ uniformly in
+$X$. Together with \eqref{eq:tiny} and \eqref{eq:tail} the error is
+smaller than \eqref{eq:strongmain} for sufficiently large $D$.
+Thus $M$, hence $L$, represents $a$. The preliminary tests through
+$C_eD$ lie below the proposed cutoff for sufficiently large $D$.
+This proves Proposition~\ref{prop:plain}.
+
+\section{A fourth moment over the numerators}\label{sec:moment}
+
+We improve only the treatment of the old coordinates. A fourth
+power detects a congruence between two sums of two squares. The
+archimedean sizes force each exact sum to have few representations,
+even when the dual ideal is nonprincipal.
+
+\subsection{Completing a square away from the fixed primes}
+Write $\iq=\iq_S\iq_g$ with $\iq_S$ supported on $S$ and
+$\iq_g$ prime to $S$, and put $B_S=N\iq_S$, $q_g=N\iq_g$.
+The Chinese remainder theorem describes the centers of conductor
+$\iq$ by independent primitive local numerators, since their group
+of possible residues is $\iq^{-1}J_{\ia}/J_{\ia}$ and exact conductor
+requires a generator in each local component. Fix the numerator
+on $\iq_S$, the parameter vector $t$ and the coset of $M_0$.
+
+Consider one old coordinate $Q(xu_i)=cx^2$, $c=c_i$, and extract
+$q^{-1/2}$ from its finite factor. For $\ip^b\Vert\iq_g$ we have
+$\ic_\ip=O_\ip$, the translate is integral, and $2c$ is a unit.
+Choose a generator $\lambda$ of $\ip^{-b}J_\ip/J_\ip$ so that
+the local character on $O_\ip/\ip^b$ is primitive. In this
+trivialization write the center as $u\lambda$ with $u$ a unit
+and the linear term for a physical dual coefficient $\xi\in I_i$
+as $\lambda z=2c\xi$ modulo $J_\ip$.
+Translating the finite variable removes the integral shift,
+leaving at most a phase independent of $u$ and a common phase
+independent of $\xi$. Explicitly the shifted polynomial
+$uc(x+h)^2+zx$ becomes $ucx^2+zx-zh$ after translation.
+Now
+\[
+ ucx^2+zx=uc\left(x+\frac{z}{2uc}\right)^2
+                      -u^{-1}\frac{z^2}{4c}.
+\]
+The complete quadratic sum after normalization has modulus one
+by differencing with trivial kernel, and is independent of $\xi$.
+The bad part is bounded by a constant after the same extraction,
+independently of the good numerator. Thus up to a common phase
+the sum over $\xi\in I_i$ has coefficients independent of the good
+numerators, bounded in modulus by a constant times the Gaussian.
+Its remaining phases are linear in the inverse good numerators.
+
+\subsection{Counting the fourth moment}
+Denote that extracted one-coordinate sum by $F_i$. Average $|F_i|^4$
+over good unit numerators. Inversion permutes the units. Enlarge
+the sum of absolute fourth powers to \emph{all} residues modulo
+$\iq_g$, using the same phase formula. This costs a factor
+$q_g/\varphi_K(\iq_g)\ll_{e,\nu}q_g^\nu$, by separating small
+residue sizes as in Section~\ref{sec:local}. Orthogonality imposes
+\begin{equation}\label{eq:four}
+ \Delta=\xi_1^2+\xi_2^2-\xi_3^2-\xi_4^2\in\iq_g I_i^2 .
+\end{equation}
+Indeed locally $\lambda$ generates $\ip^{-b}J_\ip$ and $2c$ is a
+unit. The congruence on the four $z$'s is divisibility of their
+signed sum of squares by $\ip^b$. Multiplying back by
+$(\lambda/(2c))^2$ gives precisely \eqref{eq:four} at this place,
+and membership in $I_i^2$ is automatic elsewhere. No completion
+of squares at dyadic places has been used.
+
+Fix a Gaussian box of radius $J_0\ge1$ as in \eqref{eq:oldideal},
+and abbreviate $I=I_i$. For any $\beta\in K$ the number of pairs
+$x,y\in I$ in that box solving $x^2+y^2=\beta$ is
+\begin{equation}\label{eq:two}
+ \ll_{e,\nu} D^\nu(1+J_0)^{O_e(1)}
+\end{equation}
+on our cover, with the fixed old data understood. For zero the pair
+is zero. Otherwise in $E=K(\ii)$ the two integral ideals
+$(x\pm\ii y)(I\OO_E)^{-1}$ multiply to $(\beta)(I\OO_E)^{-2}$
+of absolute norm
+\[
+ \left(\frac{N\beta}{(NI)^2}\right)^2
+ \ll (1+J_0)^{4e}D^4 R^4.
+\]
+Indeed $N\beta\ll J_0^{2e}W^2/X$ and
+$NI\asymp(\sqrt A\,qD)^{-1}$. Count ideal divisors in degree $2e$
+with suitably smaller slack. Two generators for the same first
+ideal with the same $\beta$ differ by a unit of relative norm one.
+Every conjugate of this unit has modulus one, so it is a root of
+unity by Kronecker's theorem, with boundedly many choices in degree
+$2e$. This proves \eqref{eq:two} without a regulator factor.
+
+The product of the half lengths for $\Delta$ is
+$\ll J_0^{2e}W^2/X$. Applying Lemma~\ref{lem:box} to $\iq_g I^2$
+gives $z\ll J_0^{2e}D R^2/q_g$, and hence at most
+\[
+ \ll (1+J_0)^{O_e(1)}
+ \left(1+\frac{DR}{\sqrt{q_g}}+\frac{D^{3/2}R^2}{q_g}\right)
+\]
+possible differences. Choose $\xi_1,\xi_2$ by the old box count,
+then $\Delta$, then $\xi_3,\xi_4$ by \eqref{eq:two}. Grouping by
+the largest Gaussian radius in the quadruple sums all polynomial
+shell costs. Consequently
+\begin{equation}\label{eq:moment}
+ \operatorname{Avg}_{u}\abs{F_i}^4
+ \ll_\nu (DX)^\nu(1+DR)
+ \left(1+\frac{DR}{\sqrt{q_g}}+\frac{D^{3/2}R^2}{q_g}\right).
+\end{equation}
+
+H\"older's inequality on the same probability space, with an
+additional constant factor 1 if $r=3$, bounds the average of the
+product of the $r$ absolute values by the two parentheses to power
+$\alpha=r/4$, times $(DX)^{O(\nu)}$. Use \eqref{eq:newbound}
+pointwise for the new part. This estimates the full frequency sum.
+For its nonzero part subtract the zero frequency and use the
+triangle inequality. The same majorants cover that term by
+\eqref{eq:gauss} and \eqref{eq:indices}. Here the subtraction is
+only needed outside \eqref{eq:tiny}. In integrating, we first
+enlarge the integral of the absolute value from the chosen pieces
+to \emph{all} centers of the conductor and the whole relevant
+$t$-range. The averaging therefore always uses complete sets of
+numerators.
+
+\subsection{The refined exponent}
+In each dyadic range underlying \eqref{eq:common} separate both
+$\iq_S$ and $\id=\gcd(\iq,\iv_0)$. Their possible numbers are
+$(DX)^{O_e(\nu)}$, by bounded prime support and the divisor estimate.
+Divisibility of $\iq$ gives a saving of
+$N(\lcm(\iq_S,\id))^{-1}$. On substituting
+$q_g=\sqrt Z R/(WB_S)$ into the last parenthesis in
+\eqref{eq:moment} raised to $\alpha$, the three terms contribute
+$(WB_S)^\delta D^E$ up to constants, where
+\begin{equation}\label{eq:terms}
+ (\delta,E)\in\left\{(0,0),\
+ \left(\frac\alpha2,\alpha\left(1-\frac\rho2-\frac{p-a_0}4\right)\right),\
+ \left(\alpha,\alpha\left(\frac32-\rho-\frac{p-a_0}2\right)\right)
+ \right\}.
+\end{equation}
+Since $0\le\delta\le1$, the factor $W^\delta$ is covered by
+$W^{-1}$ in \eqref{eq:common}. Also
+$N(\lcm(\iq_S,\id))\ge B_S^\delta (N\id)^{1-\delta}$.
+Thus we retain precisely the saving needed in \eqref{eq:H}, even
+if the two ideals share primes. The exponent is bounded by
+\eqref{eq:budget} with $\alpha=r/4$ and \eqref{eq:terms}.
+
+For $p=4$ in the type $(4,5)$, when $\delta=1$, $k=1$ and the
+omitted column is among the first four, replace $H$ by
+$\sum_{j\le4}u_j^*$ using \eqref{eq:prefix} and $h_j\ge1$.
+This is an affine upper bound throughout the region. In this case
+check separately omission of the last column. All other entries
+use the same endpoint computation as the direct proof. For clarity
+the full table gives maxima of \eqref{eq:budget}, with the extra
+bound used only in the last column.
+\begin{equation}\label{eq:table}
+\begin{array}{cc|ccc}
+ r&s&\text{direct},\ p=5&\text{moment},\ p=21/5&\text{moment},\ p=4\\ \hline
+ 4&4&0&-1/5&0\\
+ 4&5&-1/4&-1/10&0\\
+ 3&6&-1/4&0&\text{--}\\
+ 3&7&-1/2&-1/20&\text{--}
+\end{array}
+\end{equation}
+More explicitly, for each endpoint pair in \eqref{eq:vertices},
+take $k=0,\ldots,s$ and each pair in \eqref{eq:terms}, and use
+the displayed formula with $M(u)$ in Section~\ref{sec:direct}.
+When separately dropping the last column use $4M(u)$ and the
+uncapped $H$. The critical term for $(3,6)$ has
+$\rho=k=\delta=0$ and equals $21/4-5p/4$. The companion program
+also enumerates all subsets and intermediate points by rational
+arithmetic.
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Use $p_0=21/5$, or $p_0=4$ when only $r=4$ is needed.
+For $X\ge D^{p_0+\eps}$ the affine terms in \eqref{eq:terms}
+are nonincreasing in $p$, so the gain relative to the table is at
+least the factor $(X/D^{p_0})^{-\sigma/2}$ in the upper bound.
+As in Proposition~\ref{prop:plain}, choose $\eta,\nu$ small enough
+to make the integrated error $o(D^{-\nu})$, including
+\eqref{eq:tiny} and \eqref{eq:tail}. In particular the chart condition
+$Z>4^e D^2$ holds for large $D$. The positive main term
+\eqref{eq:strongmain} forces representation of every target above
+the cutoff. Those below or at it, including the preliminary values,
+are assumed represented. Taking $\eps=1/20$ gives $17/4$.
+
+For effectivity one may use rational slack throughout. The finite
+tree, local data and clearing factors are computable. All small-power
+losses above come from integer divisor estimates, convergent series
+with explicit majorants, or logarithms bounded by small powers.
+The slopes in \eqref{eq:budget} and \eqref{eq:terms} are bounded
+on the finite list of types. Thus one can choose rational losses
+with strict remaining power saving and compare the resulting
+constants with \eqref{eq:strongmain}. This gives a terminating
+choice of the discriminant cutoff. No lower bound for a varying
+$L$-value, class number or regulator is used.
+\end{proof}
+
+\section{Squarefree points of trace one}\label{sec:sieve}
+
+Write $n=e-1$, $Y=\sqrt D$, and let $\mathcal S$ be the open
+simplex $\sum_i x_i=1$, $x_i>0$, with induced Euclidean volume.
+Assume the hypotheses of Theorem~\ref{thm:C}. We count
+$\gamma=\delta a$ in $\mathcal S$ with $a\in O$ and
+$a\notin\ip^2$ at every prime ideal. For a rational prime $p$
+let $\kappa_p$ be the fraction of the slice
+\[
+ \{a\in O/p^2O:\Tr(\delta a)=1\bmod p^2\}
+\]
+avoiding $\ip^2$ for all $\ip\mid p$.
+
+\begin{proposition}\label{prop:sieve}
+The product $\prod_p\kappa_p$ is bounded below by a positive constant
+depending only on $e$. For a fixed full-dimensional polytope
+$\Omega\subset\mathcal S$ the count of these squarefree points in
+$\Omega$ is
+\begin{equation}\label{eq:asymp}
+ \frac{Y\,\vol_n(\Omega)}{t\sqrt e}\prod_p\kappa_p+o(Y).
+\end{equation}
+For a fixed bounded full-dimensional polytope $\Omega_0$ about zero
+in the trace-zero hyperplane and
+\[
+ \rho=C_*(\log D)^{-1/n},\qquad \Omega_\rho=e^{-1}\one+\rho\Omega_0,
+\]
+the count in $\Omega_\rho$ is $\gg Y/\log D$ for a sufficiently
+large fixed $C_*$. All estimates are uniform for the given separation
+data and index bound.
+\end{proposition}
+
+\subsection{The affine lattice}
+The trace on $J$ is onto $\Z$ because 1 is primitive in $O$.
+Its kernel $\Lambda$ has covolume $\sqrt e/Y$ since consecutive
+trace planes have spacing $1/\sqrt e$. Its dual in the trace-zero
+hyperplane is $\Pi O$. Indeed each integral functional on the kernel
+extends to $J$ since the trace quotient is free. Likewise primitivity
+of $\delta$ in the trace dual means $\Tr(\delta O)=\Z$.
+The trace-zero lattice $\Lambda_\delta$ in $\delta O$ has covolume
+$t\sqrt e/Y$ and contains $t\Lambda$, so its dual minimum is at least
+$cD^\eta/t$ by \eqref{eq:sep}.
+
+We treat the fixed window by taking $\rho=1$ and allowing a fixed
+translation and shape. Take a reduced basis of $\Lambda_\delta$ as
+in Section~\ref{sec:modules}, with orthogonalized lengths $h_j$.
+Then $h_j\ll D^{-\eta}$ and the basis vectors have lengths $O_e(h_j)$.
+Choose a trace-one origin within $O(D^{-\eta})$ of the window center
+by rounding. Integer coordinates of the points lie in a box
+\begin{equation}\label{eq:sides}
+ |z_j|\le L_j,\qquad L_j\asymp \rho/h_j,\qquad
+ \prod_j L_j\asymp V_\rho:=Y\rho^n/t,\qquad
+ L_{\min}\gg\rho D^\eta.
+\end{equation}
+Indeed size reduction gives
+$|z_i|\le C\rho/h_i+\frac12\sum_{j>i}|z_j|$ successively from the
+last coordinate, with $h_i\ll_e h_j$ for $i\le j$. Round $L_j$ up.
+
+For any fixed positive integer $m_0$ each class of trace one modulo
+$m_0\delta O$ lifts to trace exactly one, since the trace is onto.
+It is then a coset of $m_0\Lambda_\delta$. The cell diameter
+$O(m_0 D^{-\eta})$ is $o(\rho)$, so the count in each class is the
+window volume divided by $m_0^n t\sqrt e/Y$, up to $o(V_\rho)$.
+This follows by bounding the volume within one cell diameter of
+the finitely many boundary faces. Only fixed moduli are used in
+this asymptotic.
+
+\subsection{Local proportions}
+The subgroup $\ip^2/p^2O$ of $O/p^2O$ has index $P^2$, $P=N\ip$.
+Its image under the trace functional either omits 1 or is the whole
+cyclic group. In the latter case equal fiber sizes give forbidden
+fraction $P^{-2}$ among trace-one residues. Thus
+$\kappa_p\ge1-e/p^2$.
+
+For positivity at all primes decompose $O/p^2O$ into its local
+summands. At least one trace map is onto $\Z/p^2\Z$, since proper
+subgroups are contained in $p\Z/p^2\Z$. On each non-onto summand
+choose the local element 1. It avoids $\ip^2$ and its contribution
+is divisible by $p$. The remaining prescribed sum is a unit.
+Distribute it as a sum of nonzero residues on the onto summands.
+For one summand this is immediate. For two or more choose all but
+the last two arbitrarily nonzero and avoid at most two residues
+for the penultimate choice, using $p^2\ge4$. No nonzero trace fiber
+in an onto summand lies entirely in the forbidden subgroup. Otherwise
+the trace kernel of index $p^2$ lies in that subgroup of index
+$P^2\ge p^2$, forcing equality and making it the zero fiber.
+Hence $\kappa_p\ge p^{-2n}$. Combined with the preceding bound this
+proves the uniform positive product. For fixed $B$ the Chinese
+remainder theorem and the cell count prove the asserted volume
+formula with exclusions and product restricted to $p\le B$.
+
+\subsection{Large primes and proper affine spans}
+Let $H_\ip$ count points in the window with $a\in\ip^2$, before
+any other exclusions. When occupied, the difference lattice
+$\Lambda_\delta\cap\delta\ip^2$ has index $P^2$ in $\Lambda_\delta$.
+Indeed a trace-one point in $\delta\ip^2$ splits off the same trace
+summand in both modules. If the points affinely span the trace plane,
+$n$ independent differences have length $O(\rho)$. Their sublattice
+has covering radius $O(\rho)$ and so does the full difference lattice.
+Disjoint Voronoi cell interiors about the points lie in a region of
+volume $O(\rho^n)$. Consequently $H_\ip\ll V_\rho/P^2$, for total cost
+$O(V_\rho/B)$ over these primes above $p>B$.
+
+The other occupied sets lie on proper affine hyperplanes in the
+coordinates of \eqref{eq:sides}. Omitting a coordinate with nonzero
+coefficient shows $H_\ip\ll V_\rho/L_{\min}$. For fixed
+$0<\epsilon<\eta$, all such primes with $P\le D^\epsilon$ cost
+$O(D^\epsilon V_\rho/L_{\min})=o(V_\rho)$. At the other end,
+$P^2\le Na=(D/t)\prod_i\gamma_i\le D$. There are
+$O_e(Y/\log Y)$ prime ideals of norm at most $Y$, by the elementary
+prime-counting upper bound. Those with $H_\ip\le K_0$ therefore
+cost $O_e(K_0Y/\log Y)$. This includes all proper spans for $n=1$
+if $K_0\ge1$.
+
+For $n\ge2$ group the remaining primes by $k\le H_\ip<2k$ with
+$k$ dyadic, $k>K_0/2$. The following subdivision is common to
+\emph{all} the hyperplanes in a group. Relabel $L_1=L_{\min}$,
+and choose $u\ge1$ with
+\[
+ \prod_{i=2}^n\min(u,L_i)=c_n k
+\]
+for a sufficiently small fixed $c_n>0$ and sufficiently large $K_0$.
+This is possible since $k\le3^{n-1}\prod_{i=2}^n L_i$ by projection.
+Divide $[-L_i,L_i]$ into $s_i=\lfloor\min(u,L_i)\rfloor$ equal
+intervals. In coordinates rescaled to make each small interval of
+length one, solve the hyperplane equation for a coordinate of
+largest absolute normal coefficient. For each choice of the other
+intervals the solved coordinate varies over length at most $n-1$.
+Thus even counting boundary contacts, at most
+$(n+2)\prod_{i=2}^n s_i<k$ small boxes meet the hyperplane,
+since $s_1$ is minimal.
+
+Two points lie in one box. Their nonzero difference $\lambda$ has
+integer coordinates bounded by $2L_i/s_i$. The total number of
+possible differences, independently of the prime, is
+\begin{equation}\label{eq:diffs}
+ \ll_e\frac{\prod_i L_i}{\prod_i s_i}
+ \ll \frac{V_\rho}{k\min(L_{\min},k^{1/(n-1)})}.
+\end{equation}
+Here $u\ge(c_n k)^{1/(n-1)}$ and flooring costs at most two per
+factor. For each actual difference $\lambda/\delta$ is a nonzero
+integer of $K$ lying in $\ip^2$, of norm $O(D)$ since the embeddings
+of $\lambda$ are bounded. It has $O_{e,\epsilon}(1)$ prime divisors
+of norm $>D^\epsilon$. Charge one such difference to each prime.
+Multiplying \eqref{eq:diffs} by $2k$ and summing the dyadic groups
+gives a total
+\begin{equation}\label{eq:sievecost}
+ \ll V_\rho\left(\frac{\log D}{L_{\min}}
+                   +K_0^{-1/(n-1)}\right).
+\end{equation}
+The second sum is geometric. No count of the hyperplanes themselves
+enters the bound.
+
+For a fixed window let $D$ tend to infinity with $B,K_0$ fixed,
+then let both cutoffs grow. The product tail is uniform by the local
+bounds, and this proves \eqref{eq:asymp}. In the shrinking window
+the truncated main term is at least a fixed positive multiple of
+$V_\rho$. Choose $B$ and $K_0$ sufficiently large to make the
+full-span tail and the second term of \eqref{eq:sievecost} small
+fractions of it. The implied constants here are independent of
+$C_*$, by scaling the fixed shape in \eqref{eq:sides}. Next choose
+$C_*$ large enough to absorb $O_e(K_0Y/\log Y)$, since
+$V_\rho=C_*^n Y/(t\log D)$ and $t\le t_0$. All remaining relative
+errors tend to zero with these constants fixed. This proves
+Proposition~\ref{prop:sieve}.
+
+\subsection{The fields and the mandatory classes}
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+In the shrinking window the deviations $\gamma_i-1/e$ sum to zero,
+so the linear term in the product expansion about the barycenter
+vanishes. Hence $Na=(D/t)\prod_i\gamma_i$ satisfies
+\eqref{eq:lower}. All coordinate ratios between any two points
+are in $(1/2,2)$ for sufficiently large $D$. If their quotient
+is a square unit $u^2$, all conjugates of $u^2-1$ have modulus less
+than one, forcing $u^2=1$. Proposition~\ref{prop:sieve} therefore
+counts distinct classes. For any fixed $t$ and coefficient
+$c'<1/(t e^e)$ the fixed-window assertion gives even $\gg\sqrt D$
+classes with $Na>c'D$, by taking a sufficiently small fixed
+neighborhood of the barycenter.
+
+The functional $b\mapsto\Tr(\delta b)$ takes positive integer values
+on $O^+$ and equals 1 at $a$, proving additive indecomposability.
+This use of the trace is discussed in \cite[\S5.2]{ChenR}.
+The sieve ensures that $(a)$ is squarefree, a sufficient hypothesis
+for \cite[Theorem~4.2]{KKR}. Here is the omission argument, including
+the strictly nonclassical case. For any finite test list missing the
+class of $a$, form a diagonal lattice with one coefficient per listed
+class. It represents all the tests. A representation of $a$ would
+have just one nonzero summand $b x^2$, by indecomposability. Since
+$(a)$ is squarefree, $x$ is a unit, a contradiction. For the empty
+list one may use a single sufficiently large coefficient.
+To obtain a strictly nonclassical witness append
+$M(x^2+xy+y^2)$ with $M$ an odd rational integer larger than every
+conjugate of $a$. Its mixed coefficient is outside $2O$, and any
+nonzero value of the unscaled binary form has some conjugate at
+least one by its norm. Thus this block cannot help represent $a$.
+Taking all classes below the right side of \eqref{eq:lower} as
+the list and $M$ larger than all conjugates of the finitely many
+selected values gives witnesses missing the whole collection at once.
+
+For primitive $K$, each $x\in O\setminus\Z$ generates $K$. Comparing
+the power-basis discriminant with $D$ gives
+$D\le(2\norm{\Pi x}_2)^{e(e-1)}$, proving \eqref{eq:sep}.
+In particular the result applies when such a field has a totally
+positive generator of $J$.
+
+For the degree-$e$ subfield of $\Q(\zeta_q)$ in the theorem,
+Yatsyna \cite[Lemma~4.1]{Yat} gives $D=q^{e-1}$ and the totally
+positive generator
+\[
+ \delta=N_{\Q(\zeta_q)/K}(1-\zeta_q)/q
+\]
+of $J$, where the numerator denotes the relative field norm.
+For separation use the period basis and Gauss sum calculation
+of \cite[\S5.4]{ChenW}, specialized to prime conductor, or
+\cite[\S4]{Yat}. The trace Gram in the integral period basis is
+$q\,\mathrm{Id}-((q-1)/e)\one\one^{\mathsf T}$, and the periods
+sum to $-1$. Thus projection off constants multiplies the length
+of a projected coefficient vector by $\sqrt q$. Two unequal integer
+coordinates differ by at least one, giving projected length at least
+$1/\sqrt2$ before this multiplication. This verifies \eqref{eq:sep}
+also for composite degree, and $t=1$.
+\end{proof}
+
+\subsection{Limits of the lower bound}
+For any totally positive $\delta'\in J$ with $\Tr(\delta'a)=1$ we
+have $D\,N\delta'\ge1$. The arithmetic-geometric mean gives
+$Na\le D/e^e$. Thus the coefficient for prime conductor is optimal
+for this trace certificate. Squarefreeness matters even at the
+ceiling. In $\Q(\sqrt{17})$, let $w=(1+\sqrt{17})/2$ and
+$\delta=(2w-5)/\sqrt{17}\in J^+$. Then
+\[
+ a=(2+w)^2=8+5w,\qquad \delta a=w/\sqrt{17},\quad
+ \Tr(\delta a)=1,\quad Na=4=\lfloor17/4\rfloor .
+\]
+Representing 1 already forces this $a$.
+
+There is no pointwise linear lower bound valid for every field.
+For squarefree $n^2-1$ and large $n$, \cite[Theorem~1.4]{KMVY}
+gives minimal sets of 18 and 58 elements in the classical and
+integer-valued cases, respectively, over $\Q(\sqrt{n^2-1})$.
+They consist of fixed rational tests and their multiples by
+$n+\sqrt{n^2-1}$, a unit of norm one. In particular $T(K)\le290^2$
+on this infinite family.
+
+\section{Open questions}
+Does finiteness through rank seven persist when the degree is
+unrestricted? The finite tree here depends on the degree. For fixed
+$e$, let $T_e(Y)$ be the maximum of $T(K)$ over fields of discriminant
+at most $Y$. Primes $q\equiv1\pmod{2e}$ can be chosen just below
+$Y^{1/(e-1)}$ with ratio tending to one, by the prime number theorem
+in arithmetic progressions. Theorems~\ref{thm:B} and \ref{thm:C}
+therefore give
+\[
+ (1/e^e-o(1))Y\le T_e(Y)\ll_{e,\eps}Y^{21/5+\eps}.
+\]
+The sharp worst-case exponent between 1 and $21/5$ remains open.
+The last upper bound absorbs finitely many exceptional fields using
+existence of finite criteria. Computing thresholds for all the
+exceptional small-discriminant fields is a separate open problem.
+
+\appendix
+\section{Nine tests for rank nine}\label{sec:appendix}
+Let $F=\Q(\sqrt5)$, $w=(1+\sqrt5)/2$, with $w_1>0>w_2$.
+Suppose $K/F$ is any totally real quadratic extension, with absolute
+discriminant $D_K\ge10^{82}$. We give nine tests for independence,
+without assuming normality over $\Q$.
+
+The Minkowski class bound $\sqrt5/2<2$ gives class number one.
+Use $\OK=\OF\oplus\OF\theta$ and $\pi$ as in
+Section~\ref{sec:relative}. Multiplying $\theta$ by a power of $w$
+multiplies the gap ratio by a power of $w_1^2$, so choose
+$1/w_1\le g_1/g_2\le w_1$. By \eqref{eq:gaps},
+\[
+ g_1g_2=\sqrt{D_K}/5,\qquad H=\min(g_1,g_2)\ge10^{20},
+ \qquad g_j\le2H .
+\]
+For $a=1,w$ choose $\beta_a=a\theta+b_a$, rounding the two negative
+minima shifted by 2 in the basis $1,w$ of $\OF$. The rounding error
+is at most $(1+w_1)/2<2$ at either place. Thus each pair has a small
+value $0<r<4$ and a large value $r+|a_j|g_j\le5H$. At place 1
+both lists have their large value at the first lift. At place 2
+their large values occur at opposite lifts.
+
+\begin{proposition}\label{prop:nine}
+With $S=\{1,2,311\}$, representing
+\[
+ S\ \cup\ \beta_1 S\ \cup\ \beta_w S
+\]
+forces rank at least nine. Each norm is at most
+$80\cdot311^4\sqrt{D_K}$.
+\end{proposition}
+\begin{proof}
+Write $K_0=311$. The norm estimate follows from
+$4^2(5H)^2K_0^4\le80K_0^4\sqrt{D_K}$. Use one representative
+per target. For each full pairing $z$, the two images of
+$\pi(z)\in\OF$ are the differences of lifted pairings divided by
+$g_j$. For two old vectors their absolute values are at most
+$4K_0/H$, and for old and new at most
+$2K_0(\sqrt{5H}+2)/H\le9K_0/\sqrt H$.
+Between the two new lists the bounds at places 1 and 2 are,
+respectively,
+\[
+ 2K_0(5H+4)/H\le12K_0,\qquad
+ 4K_0\sqrt{20H}/H\le18K_0/\sqrt H .
+\]
+Each product is less than one since $216K_0^2<\sqrt H$.
+Thus all three mixed blocks and the old Gram have entries in $F$.
+
+Use the old full Gram and for each new list the matrix
+$C_a=\pi(B)/a$, applying $\pi$ entrywise. These are integral
+$F$-matrices since $a$ is a unit. Each has diagonal $2k$, $k\in S$.
+At either place $C_a$ is the difference of the large- and small-lift
+Grams divided by $|a_j|g_j$. Cauchy--Schwarz and $|a_j|>1/2$
+give for all three matrices
+\[
+ |C_{kl}|\le2\sqrt{kl}(1+16/H).
+\]
+For their $(1,2)$-entry $b$, $8-b^2\ne0$ since $\sqrt2\notin F$.
+A negative conjugate would have modulus at most $512/H$ by this
+bound, and the other has modulus at most 8. This contradicts
+integrality of the norm. Hence $8-b^2$ is totally positive.
+
+Write $b=i+jw$. Then $|j|\sqrt5<2\sqrt8$ and $|2i+j|<2\sqrt8$.
+Imposing both conjugate inequalities gives exactly the following
+possibilities up to sign. The second row gives a root of
+$X^2-X-1$ modulo 311 for each column.
+\[
+\begin{array}{c|rrrrrrrr}
+ b&0&1&2&w&1-w&1+w&2-w&2w-1\\ \hline
+ w\bmod\ip&59&59&59&253&59&59&59&59
+\end{array}
+\]
+For example the enumeration tests
+$h=32-(2i+j)^2-5j^2>0$ and $h^2>20(2i+j)^2j^2$.
+In each column $(b^2-8)^{155}\equiv-1\pmod\ip$, by reduction
+using the second row. Thus $x^2+bxy+2y^2$ is anisotropic modulo
+the indicated degree-one prime above 311. Every nonzero value over
+$F$ has even valuation there. If the three-by-three matrix were
+singular, the Schur complement of its nonsingular leading binary
+minor would give a representation of 311 by this binary form.
+The prime is unramified, a contradiction.
+
+For each matrix divide entry $kl$ by $2\sqrt{kl}$, obtaining a
+real matrix $G$ at each place of trace 3. The normalized small-lift
+error is positive semidefinite with diagonal at most $8/H$, so
+$\lambda_{\min}(G)\ge-24/H$. Thus $|\det G|\le2$ at either place.
+Indeed for nonnegative eigenvalues use the arithmetic-geometric
+mean, and otherwise use $(24/H)(3+48/H)^2<2$.
+The normalization divides the determinant by $d=16K_0$.
+The nonzero integral determinant before normalization therefore
+gives $|\det G|\ge1/(2d^2)$ at place 1. Each cofactor has modulus
+at most $2(1+16/H)^2<3$, so the maximum row-sum norm of $G^{-1}$
+is at most $18d^2$.
+
+At the first lift of place 1 divide each representative by
+$\sqrt{2k}$ and each new one additionally by $\sqrt{|a_1|g_1}$.
+The real full Gram differs from the block diagonal of the three
+$G$'s by at most $4/H$ per entry within the blocks, since
+$|a_1|\ge1$. For the mixed entries use equality of lifted pairings
+and measure at the shared small lift. This gives at most $2/\sqrt H$
+between old and new, and $4/H$ between the two new lists.
+The perturbation has maximum row-sum norm at most $18/\sqrt H$.
+Since $18^2(16\cdot311)^2<10^{10}\le\sqrt H$, the product with
+the block inverse has norm less than one. The full matrix is
+nonsingular, proving independence.
+\end{proof}
+
+\subsection*{Finite checks}
+The companion \texttt{verify\_certificates.py} checks the rational
+inequalities in \eqref{eq:table}, the residue and perturbation
+calculations of Proposition~\ref{prop:nine}, and finite examples for
+the Gram, Fourier and sieve arguments. These computations test particular identities and
+inequalities. The limiting and uniform estimates are proved in the
+text.
+
+\subsection*{Use of generative AI}
+The author used generative AI to explore the mathematics, develop
+and check proofs, draft the manuscript and prepare the verification
+code. The author takes responsibility for the paper.
+
+\begin{thebibliography}{99}
+\bibitem{CO}
+W.~K. Chan and B.-K. Oh,
+\emph{Can we recover an integral quadratic form by representing all
+its subforms?} \arxiv{2201.08957v2} (2023).
+
+\bibitem{ChenW}
+S. Chen, \emph{The growth exponent of the quadratic Waring function
+and extremal Pythagoras numbers of totally real orders},
+preprint (2026), \hexagon{2612.03979v2},
+Zenodo \doi{10.5281/zenodo.25395771}.
+
+\bibitem{ChenR}
+S. Chen, \emph{Ranks of universal quadratic forms and the discriminant
+of a totally real field}, preprint (2026), \hexagon{2612.04027v1},
+Zenodo \doi{10.5281/zenodo.25396144}.
+
+\bibitem{Dol}
+M. Dole\v{z}\'alek, \emph{Extending bounds on minimal ranks of
+universal quadratic lattices to larger number fields},
+\arxiv{2507.23338v1} (2025).
+
+\bibitem{Kala}
+V. Kala, \emph{Number fields without universal quadratic forms of
+small rank exist in most degrees}, \arxiv{2101.10364v1} (2021).
+
+\bibitem{Survey}
+V. Kala, \emph{Universal quadratic forms and indecomposables in
+number fields: A survey}, Commun. Math. \textbf{31} (2023), no.~2,
+81--114. \doi{10.46298/cm.10896}.
+
+\bibitem{KKOY}
+V. Kala, S.~D. Kominers, M. Oller and P. Yatsyna,
+\emph{Kitaoka's conjecture on universal quadratic forms is true},
+\arxiv{2611.37744v2} (2026).
+
+\bibitem{KKPYZ}
+V. Kala, J. Kr\'asensk\'y, D. Park, P. Yatsyna and B. \.Zmija,
+\emph{Kitaoka's conjecture for quadratic fields},
+\arxiv{2501.19371v1} (2025).
+
+\bibitem{KKR}
+V. Kala, J. Kr\'asensk\'y and G. Romeo,
+\emph{Universality criterion sets for quadratic forms over number
+fields}, \arxiv{2410.22507v2} (2026).
+
+\bibitem{KMVY}
+V. Kala, S.~H. Man, R. Visser and P. Yatsyna,
+\emph{Explicit Tartakowsky theorem and universality criterion sets
+over totally real number fields}, \arxiv{2611.21117v1} (2026).
+
+\bibitem{Lift}
+V. Kala and P. Yatsyna, \emph{Lifting problem for universal quadratic
+forms}, \arxiv{1808.02262v2} (2020).
+
+\bibitem{KY}
+V. Kala and P. Yatsyna, \emph{On Kitaoka's conjecture and lifting
+problem for universal quadratic forms}, \arxiv{2110.06260v2} (2022).
+
+\bibitem{Kim}
+B.~M. Kim, \emph{Universal octonary diagonal forms over some real
+quadratic fields}, Comment. Math. Helv. \textbf{75} (2000), no.~3,
+410--414. \doi{10.1007/S000140050133}.
+
+\bibitem{KKP}
+B.~M. Kim, M.-H. Kim and D. Park,
+\emph{Real quadratic fields admitting universal lattices of rank 7},
+J. Number Theory \textbf{233} (2022), 456--466.
+\doi{10.1016/j.jnt.2021.06.018}.
+
+\bibitem{Kominers}
+S.~D. Kominers, \emph{For which real quadratic fields is Kim's
+octonary form universal?} \arxiv{2606.29321v1} (2026).
+
+\bibitem{OM}
+O.~T. O'Meara, \emph{Introduction to Quadratic Forms},
+Springer, Berlin, 2000. \doi{10.1007/978-3-642-62031-7}.
+
+\bibitem{Yat}
+P. Yatsyna, \emph{Universal quadratic forms have unbounded rank in
+every degree}, \arxiv{2611.39917v1} (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using the results or verification code."
+type: software
+title: "Universal Quadratic Lattices of Rank at Most Seven and Polynomial Universality Criteria in Fixed Degree"
+version: "1.0.0"
+date-released: "2026-12-19"
+license: MIT
+authors:
+  - family-names: Chen
+    given-names: Shiwei
+    affiliation: "Nanjing Tech University, Nanjing 211816, China"
+    email: zabc@njtech.edu.cn
+    orcid: "https://orcid.org/0009-0001-2523-700X"
+keywords:
+  - universal quadratic lattices
+  - totally real number fields
+  - universality criterion sets
+  - discriminants
+  - squarefree ideals
+preferred-citation:
+  type: unpublished
+  title: "Universal Quadratic Lattices of Rank at Most Seven and Polynomial Universality Criteria in Fixed Degree"
+  authors:
+    - family-names: Chen
+      given-names: Shiwei
+      affiliation: "Nanjing Tech University, Nanjing 211816, China"
+      email: zabc@njtech.edu.cn
+      orcid: "https://orcid.org/0009-0001-2523-700X"
+  year: 2026
+  month: 12
+  version: "1.0.0"
+  notes: "Preprint, December 19, 2026."
